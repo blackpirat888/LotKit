@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LotKit — Offline Batch Photo, Video & Deal Studio · Colibri Labs</title>
+  <meta name="description" content="Offline mobile studio for marketplace sellers and resellers: instant background cutout, video compression under marketplace limits, and 1-page PDF Order Cards. One-time purchase, zero cloud uploads." />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #182028;
+      --well: #121920;
+      --text: #edf2f7;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --brand: #134e4a;
+      --border: #26323f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(145deg, #134e4a, #0f766e);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 21px; color: #f8fafc;
+    }
+    .brand-meta small { color: var(--muted); display: block; font-size: 13px; }
+    .lang-switch {
+      display: inline-flex; border: 1px solid var(--border);
+      border-radius: 999px; overflow: hidden; background: var(--card);
+    }
+    .lang-switch button {
+      background: transparent; color: var(--muted); border: 0;
+      padding: 7px 14px; font-weight: 600; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: #062825; }
+    h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin: 28px 0 12px; }
+    h2 { font-size: 22px; margin: 36px 0 12px; color: #f8fafc; }
+    h3 { font-size: 17px; margin: 20px 0 6px; color: var(--accent); }
+    p { margin: 0 0 14px; color: #dbe3ec; }
+    .lead { font-size: 17px; color: #cbd5e1; }
+    .grid-2, .grid-3 { display: grid; gap: 16px; margin: 22px 0; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+    }
+    .btn {
+      display: inline-block; margin-top: 10px; padding: 11px 18px;
+      border-radius: 12px; font-weight: 700; text-decoration: none;
+      background: var(--accent); color: #052623;
+    }
+    .btn.secondary {
+      background: transparent; color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .note {
+      background: var(--well); border-left: 3px solid var(--accent);
+      padding: 14px 16px; border-radius: 10px; font-size: 14px; color: var(--muted);
+      margin: 18px 0;
+    }
+    nav.toc {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px;
+    }
+    nav.toc a {
+      color: var(--text); text-decoration: none; font-size: 13px;
+      padding: 7px 12px; border-radius: 999px; background: var(--card);
+      border: 1px solid var(--border);
+    }
+    nav.toc a:hover { border-color: var(--accent); color: var(--accent); }
+    table {
+      width: 100%; border-collapse: collapse; margin: 18px 0;
+      background: var(--card); border-radius: 12px; overflow: hidden;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      text-align: left; vertical-align: top;
+    }
+    th { color: var(--accent); background: rgba(45, 212, 191, 0.06); }
+    .legal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-top: 28px;
+    }
+    .legal p, .legal li { font-size: 14.5px; color: #d5dde7; }
+    footer {
+      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; text-align: center;
+    }
+    [data-lang="ru"] { display: none; }
+    body.ru [data-lang="en"] { display: none; }
+    body.ru [data-lang="ru"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">L</div>
+        <div class="brand-meta">
+          <strong>LotKit</strong>
+          <small>Colibri Labs · v1.0.0</small>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+    </header>
+
+    <!-- ==================== ENGLISH ==================== -->
+    <div data-lang="en">
+      <h1>Offline batch photo, video & deal studio for sellers — zero cloud uploads</h1>
+      <p class="lead">
+        LotKit prepares up to 12 items per batch on iPhone and Android: automatic pure-white background cutout, touch-up edge brush, flaw loupe, video compression under marketplace size limits, automatic GPS stripping, and a 1-page PDF Order Card for direct deals. No user account, no cloud processing, and no recurring subscriptions.
+      </p>
+
+      <div class="grid-2">
+        <div class="card" id="ios-card">
+          <h3>LotKit for iPhone (iOS)</h3>
+          <p>First complete batch (up to 12 items, all tools, zero watermarks) is free with no timer. Unlimited batches forever: <strong>$10.99 once</strong> (or local App Store price).</p>
+          <a class="btn" id="store-ios" href="#support">Download on the App Store</a>
+        </div>
+        <div class="card" id="android-card">
+          <h3>LotKit for Android</h3>
+          <p>First complete batch (up to 12 items, all tools, zero watermarks) is free with no card required. Unlimited batches forever: <strong>$11.11 once</strong> (or local Google Play price).</p>
+          <a class="btn secondary" id="store-android" href="#support">Get it on Google Play</a>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>December 2026 Dual Release Note:</strong> LotKit v1.0.0 (<code>app.lotkit.lotkit</code>) is preparing synchronized App Store & Google Play rollout. Both store cards remain visible with zero forced redirects, zero cookies, and zero ad-tracking pixels.
+      </div>
+
+      <nav class="toc">
+        <a href="#how-en">How LotKit Works</a>
+        <a href="#faq-en">FAQ (EN)</a>
+        <a href="#privacy">Privacy Policy (EN)</a>
+        <a href="#terms">Terms of Use (EN)</a>
+        <a href="#privacy-ru" onclick="setLang('ru')">Политика (RU)</a>
+        <a href="#terms-ru" onclick="setLang('ru')">Условия (RU)</a>
+      </nav>
+
+      <section id="how-en">
+        <h2>Four calm studio steps instead of heavy photo editors</h2>
+        <p><small>Last updated: 1 December 2026 · Package ID: <code>app.lotkit.lotkit</code></small></p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Lot Table & Presets</h3>
+            <p>Pick ready presets (eBay 1:1, Amazon 1:1, Poshmark, Vinted 4:5, Direct Deal) or create your own <code>+ Custom</code> store ratio (1:1, 3:4, 4:5).</p>
+          </div>
+          <div class="card">
+            <h3>2. On-Device Cutout & Video</h3>
+            <p>Neural foreground segmentation and hardware video compression run 100% locally on your phone chip while stripping home GPS coordinates.</p>
+          </div>
+          <div class="card">
+            <h3>3. Touch-Up & Direct Deal PDF</h3>
+            <p>Restore tricky edges with a finger, mark flaws with a loupe, add measurements, and share or print a clean 1-page Order Card PDF + media.</p>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Attribute</th><th>iPhone (iOS)</th><th>Android</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Free start</td><td>1st full batch free (up to 12 items, zero watermarks, no timer)</td><td>1st full batch free (up to 12 items, zero watermarks, no card)</td></tr>
+            <tr><td>LotKit Pro unlock</td><td>$10.99 USD base (one-time non-consumable via Apple StoreKit)</td><td>$11.11 USD base (one-time non-consumable via Google Play Billing)</td></tr>
+            <tr><td>Photo & video engine</td><td>Apple Vision + AVFoundation (100% on-device)</td><td>Bundled MediaPipe TFLite + AndroidX Media3 (100% on-device)</td></tr>
+            <tr><td>Privacy protection</td><td>EXIF/GPS stripped on export · zero cloud servers</td><td>EXIF/GPS stripped on export · zero cloud servers</td></tr>
+          </tbody>
+        </table>
+
+        <h3>When LotKit is NOT the right fit</h3>
+        <ul>
+          <li>You want automated cross-listing bots that log into marketplace accounts on your behalf.</li>
+          <li>You expect generative AI to invent fake studio props or alter the real condition of second-hand goods.</li>
+          <li>You need multi-user cloud inventory management across warehouse teams.</li>
+        </ul>
+      </section>
+
+      <section id="faq-en">
+        <h2>Frequently Asked Questions</h2>
+        <div class="card">
+          <h3>Are my product photos or videos uploaded to any cloud server?</h3>
+          <p>Never. Background removal and video compression run strictly inside your phone’s processor (Apple Vision on iOS, bundled MediaPipe model on Android). You can process your entire batch in Airplane Mode.</p>
+          <h3>Does LotKit remove my home address GPS metadata?</h3>
+          <p>Yes. Every exported JPEG photo and MP4 video is written cleanly without camera EXIF GPS coordinates so buyers never see where photos were taken.</p>
+          <h3>How do I restore LotKit Pro on a new phone?</h3>
+          <p>Tap the <strong>PRO</strong> badge in the top bar of LotKit and tap <strong>Restore purchase</strong> while signed into the same Apple ID or Google Play account.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== RUSSIAN OVERVIEW ==================== -->
+    <div data-lang="ru">
+      <h1>Офлайн-студия партий фото, видео и сделок для продавцов — без облаков и подписок</h1>
+      <p class="lead">
+        LotKit подготавливает партии до 12 товаров прямо на iPhone и Android: чистый белый фон, ручной доводчик краёв, лупа честного дефекта, сжатие видео под лимиты площадок, удаление домашних GPS-меток и одностраничный бланк сделки <strong>Order Card (PDF)</strong> для отправки в мессенджер или на почту.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>LotKit для iPhone (iOS)</h3>
+          <p>Первая полная партия (до 12 товаров, все инструменты, без водяных знаков) — бесплатно и без таймера. Безлимит навсегда: <strong>$10.99 один раз</strong>.</p>
+          <a class="btn" href="#support">Скачать в App Store</a>
+        </div>
+        <div class="card">
+          <h3>LotKit для Android</h3>
+          <p>Первая полная партия (до 12 товаров, все инструменты, без водяных знаков) — бесплатно и без привязки карты. Безлимит навсегда: <strong>$11.11 один раз</strong>.</p>
+          <a class="btn secondary" href="#support">Доступно в Google Play</a>
+        </div>
+      </div>
+
+      <nav class="toc">
+        <a href="#privacy-ru">Политика конфиденциальности (RU)</a>
+        <a href="#terms-ru">Условия использования (RU)</a>
+        <a href="#privacy" onclick="setLang('en')">Privacy Policy (EN)</a>
+        <a href="#terms" onclick="setLang('en')">Terms of Use (EN)</a>
+      </nav>
+    </div>
+
+    <!-- ==================== LEGAL DOCUMENTS (VISIBLE & ANCHORED) ==================== -->
+    <section class="legal" id="privacy">
+      <h2>English · Privacy Policy (iOS & Android)</h2>
+      <p><strong>Effective date:</strong> 1 December 2026 (v1.0.0). <strong>Data Controller / Operator:</strong> Dmitriy Popov, operating as Colibri Labs (individual developer, Uralsk, Republic of Kazakhstan). <strong>Privacy & support contact:</strong> <a href="mailto:blackpirat888@gmail.com" style="color:var(--accent)">blackpirat888@gmail.com</a>. <strong>Public URL:</strong> https://blackpirat888.github.io/LotKit/. This Policy explains what LotKit (<code>app.lotkit.lotkit</code>) processes on your iPhone or Android device, what happens when you export files, contact support, or open this webpage.</p>
+
+      <p><strong>1. 100% On-device media processing & local storage.</strong> Product photos, videos, edge touch-up strokes, flaw markers, item measurements, custom marketplace presets, Direct Deal sheet fields (Seller, Buyer, Item, Terms), saved terms templates, theme/language settings, and local Pro entitlement status are stored strictly locally in your device’s private application directory (SQLite database <code>lotkit.sqlite</code> and local render cache, with Android automatic OS cloud backup disabled via <code>allowBackup=false</code>). We operate zero user accounts, zero cloud servers, zero advertising SDKs, and zero analytics trackers.</p>
+
+      <p><strong>2. Photo Picker, Camera, Neural Cutout & Video Compression.</strong> LotKit accesses only the photos and videos you explicitly select via the system Photo Picker (iOS PHPicker / Android Photo Picker). Foreground segmentation runs locally on your device using Apple Vision on iOS or a bundled on-device MediaPipe TFLite model (<code>magic.tflite</code>) on Android. Video transcoding and optional audio muting run locally via Apple AVFoundation on iOS or AndroidX Media3 on Android. Neither your images, videos, nor deal texts are ever uploaded to us or any external AI server.</p>
+
+      <p><strong>3. Automatic GPS / EXIF location removal.</strong> LotKit never requests device GPS or location permissions. Furthermore, when generating exported JPEG photos and MP4 videos, LotKit strips camera EXIF location metadata so your home or studio coordinates are not embedded in exported files.</p>
+
+      <p><strong>4. User-initiated exports, Share Sheet & printing.</strong> Exported folders, JPEG/MP4 files, and 1-page PDF Order Cards leave the app only when you explicitly save them to a device folder, print them via the OS print dialog, or share them through the system Share Sheet to an app you choose (such as WhatsApp, Telegram, or Email), after which that destination service’s privacy policy applies.</p>
+
+      <p><strong>5. Purchases via Apple StoreKit and Google Play Billing.</strong> LotKit makes no external network calls except to Apple StoreKit (on iOS) or Google Play Billing (on Android) to display localized pricing, process the one-time non-consumable <code>lotkit_lifetime</code> purchase, or restore previous purchases under Apple’s or Google’s respective privacy policies. We never see your Apple ID password or payment-card details.</p>
+
+      <p><strong>6. Support correspondence.</strong> We have no remote access to your batches, photos, or buyer/seller notes. If you voluntarily email <code>blackpirat888@gmail.com</code>, we receive your email address, message, and any attachments you choose to send, and process them solely to resolve your enquiry and comply with statutory obligations.</p>
+
+      <p><strong>7. Retention, deletion & children.</strong> Local data remains on your device until you remove items/batches, clear app storage, or uninstall LotKit (temporary render caches older than 24 hours are cleaned automatically). LotKit is a general-audience seller tool not directed to children under the age of digital consent.</p>
+
+      <p><strong>8. Webpage hosting, privacy rights & contact.</strong> You can read legal terms offline inside LotKit. Static pages at <code>https://blackpirat888.github.io/LotKit/</code> and <code>/LotKit/get/</code> are hosted by GitHub Pages with zero cookies, zero ad pixels, and zero analytics added by us, though GitHub logs visitor IP addresses for security under the GitHub Privacy Statement. Under applicable law (including the Law of the Republic of Kazakhstan on Personal Data and Their Protection, GDPR, and UK GDPR), we never sell personal data; you may request access to or deletion of support emails you sent us by writing to <code>blackpirat888@gmail.com</code>.</p>
+    </section>
+
+    <section class="legal" id="terms">
+      <h2>English · Terms of Use (iOS & Android)</h2>
+      <p><strong>Effective date:</strong> 1 December 2026 (v1.0.0). <strong>Operator & Publisher:</strong> Dmitriy Popov, operating as Colibri Labs (individual developer, Uralsk, Republic of Kazakhstan). <strong>Contact:</strong> <a href="mailto:blackpirat888@gmail.com" style="color:var(--accent)">blackpirat888@gmail.com</a>. These Terms govern your use of the LotKit mobile application (<code>app.lotkit.lotkit</code>) on Apple iOS and Android devices. By accepting these Terms on the welcome screen, you agree to be bound by them and acknowledge the Privacy Policy.</p>
+
+      <p><strong>1. What LotKit does.</strong> LotKit is an offline-first media preparation and order-summary studio for e-commerce sellers and resellers. It formats photos, removes or retains backgrounds locally, compresses product videos, records manual item measurements, and generates user-filled 1-page PDF Order Cards.</p>
+
+      <p><strong>2. Not a party to sales, escrow, or legal contracts.</strong> Direct Deal PDF Order Cards and measurement notes are informational summaries created solely from text you type. LotKit and Colibri Labs are not a marketplace, broker, payment processor, escrow agent, shipping carrier, or legal adviser, and are never a party to any transaction between you and any buyer. You are solely responsible for describing item condition and flaws accurately, verifying measurements, collecting payment safely, shipping goods, and complying with tax and consumer laws.</p>
+
+      <p><strong>3. Third-party marketplace presets & trademarks.</strong> Preset names such as eBay, Amazon, Poshmark, Vinted, Depop, Mercari, Kaspi, Avito, Wildberries (WB), Ozon, Instagram, and OLX refer strictly to technical aspect-ratio and file-size profiles for seller convenience. All trademarks belong to their respective owners; LotKit is an independent tool with no affiliation, sponsorship, or endorsement from any marketplace. Marketplaces may update their listing rules at any time, and LotKit does not guarantee listing approval or sales outcomes.</p>
+
+      <p><strong>4. Free first batch & one-time LotKit Pro purchase.</strong> On both iOS and Android, your first complete exported batch (up to 12 items, with full access to presets, touch-up tools, video compression, and PDF Order Card, without watermarks, timers, or card registration) is free. Creating unlimited additional batches unlocks via a single one-time, non-consumable purchase (<code>lotkit_lifetime</code>) through Apple App Store or Google Play. Pricing, taxes, refunds, and purchase restoration are governed by Apple App Store or Google Play rules respectively.</p>
+
+      <p><strong>5. Acceptable use & intellectual property.</strong> You retain full ownership of your product photos, videos, and texts. Do not use LotKit to list counterfeit, stolen, or unlawful goods or infringe third-party rights. The LotKit app, design, and code are protected by intellectual-property laws and licensed to you on a personal, non-exclusive, non-transferable basis under Apple’s Standard EULA (on iOS) and Google Play Terms (on Android).</p>
+
+      <p><strong>6. Disclaimers, liability cap & governing law.</strong> LotKit is provided “as is” and “as available”. Automated background masks may require quick manual touch-up on complex or transparent edges; always review exports before publishing. To the maximum extent permitted by law, liability for marketplace rejections, buyer disputes, shipping losses, or lost profits is excluded, and total aggregate liability is capped at the amount you paid for LotKit Pro in the preceding 12 months (or USD 10 if unpaid), without limiting mandatory consumer rights. Governed by the laws of the Republic of Kazakhstan while preserving mandatory consumer protections of your country of residence. Enquiries: <code>blackpirat888@gmail.com</code>.</p>
+    </section>
+
+    <section class="legal" id="privacy-ru">
+      <h2>Русский · Политика конфиденциальности (iOS и Android)</h2>
+      <p><strong>Дата вступления в силу:</strong> 1 декабря 2026 г. (версия v1.0.0). <strong>Оператор:</strong> Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs (физическое лицо, г. Уральск, Республика Казахстан). <strong>Контакт поддержки:</strong> <a href="mailto:blackpirat888@gmail.com" style="color:var(--accent)">blackpirat888@gmail.com</a>. <strong>Публичный адрес:</strong> https://blackpirat888.github.io/LotKit/. Настоящая Политика объясняет, как приложение LotKit (<code>app.lotkit.lotkit</code>) обрабатывает данные на вашем iPhone или Android-смартфоне.</p>
+
+      <p><strong>1. Полностью локальная обработка и хранение.</strong> Фотографии и видео товаров, штрихи доводчика краёв, отметки дефектов, текст замеров, пользовательские пресеты площадок, поля бланка сделки (Продавец, Покупатель, Товар, Условия), шаблоны условий, выбранный язык/тема и локальный статус Pro хранятся исключительно в закрытой локальной папке приложения на вашем устройстве (база SQLite <code>lotkit.sqlite</code> и локальный кэш рендера; на Android автоматическое облачное копирование отключено флагом <code>allowBackup=false</code>). У нас нет аккаунтов, облачных серверов, рекламных и аналитических SDK.</p>
+
+      <p><strong>2. Выбор медиафайлов, нейросетевой вырез фона и сжатие видео.</strong> Приложение получает доступ только к тем фото и видео, которые вы сами выбрали через системное окно выбора медиа (iOS PHPicker / Android Photo Picker). Отделение фона выполняется локально на процессоре телефона через Apple Vision (на iOS) либо встроенную офлайн-модель MediaPipe TFLite <code>magic.tflite</code> (на Android). Сжатие видео и отключение звука выполняются локально через Apple AVFoundation и AndroidX Media3. Ни один кадр и ни один текст сделки никуда не загружаются.</p>
+
+      <p><strong>3. Принудительное удаление GPS-геометок.</strong> LotKit никогда не запрашивает разрешение на геолокацию телефона, а при сохранении готовых JPEG-фотографий и MP4-видео удаляет координаты съёмки EXIF/GPS, чтобы адрес вашего дома или склада не попал в файлы для покупателей.</p>
+
+      <p><strong>4. Экспорт файлов и печать по действию пользователя.</strong> Готовые папки, медиафайлы и одностраничная карточка заказа <code>Order Card (PDF)</code> передаются вовне только когда вы сами сохраняете их в выбранную папку устройства, отправляете на печать или передаёте через системное меню «Поделиться» в выбранный вами мессенджер или почту (после чего действуют правила выбранного сервиса).</p>
+
+      <p><strong>5. Разовая покупка через Apple StoreKit и Google Play Billing.</strong> Единственное сетевое обращение приложения — официальный API магазина Apple App Store или Google Play для показа локальной цены, проведения разовой непотребляемой покупки <code>lotkit_lifetime</code> и восстановления покупки. Мы не видим пароль вашего Apple ID и данные банковских карт.</p>
+
+      <p><strong>6. Переписка с поддержкой, хранение и веб-страница.</strong> У нас нет удалённого доступа к вашим партиям и фотографиям. Если вы добровольно пишете на <code>blackpirat888@gmail.com</code>, мы используем ваше письмо только для ответа и выполнения требований закона. Локальные данные удаляются при очистке или удалении приложения. Статические страницы на GitHub Pages работают без наших cookie, рекламных пикселей и трекеров (технические журналы безопасности ведёт сам сервис GitHub согласно GitHub Privacy Statement). По вопросам персональных данных (в рамках Закона РК «О персональных данных и их защите» и GDPR) пишите на <code>blackpirat888@gmail.com</code>.</p>
+    </section>
+
+    <section class="legal" id="terms-ru">
+      <h2>Русский · Условия использования (iOS и Android)</h2>
+      <p><strong>Дата вступления в силу:</strong> 1 декабря 2026 г. (версия v1.0.0). <strong>Оператор и издатель:</strong> Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs (физическое лицо, г. Уральск, Республика Казахстан). <strong>Контакт:</strong> <a href="mailto:blackpirat888@gmail.com" style="color:var(--accent)">blackpirat888@gmail.com</a>. Принимая настоящие Условия на стартовом экране LotKit (<code>app.lotkit.lotkit</code>), вы подтверждаете согласие с ними и ознакомление с Политикой конфиденциальности.</p>
+
+      <p><strong>1. Назначение LotKit.</strong> LotKit — офлайн-инструмент подготовки товарных фото, видео и информационного бланка заказа <code>Order Card (PDF)</code> для продавцов маркетплейсов, классифайдов и прямых продаж в мессенджерах.</p>
+
+      <p><strong>2. Не является стороной сделки, договором или гарантом оплаты.</strong> Генерируемый PDF-бланк сделки и карточка замеров формируются исключительно с ваших слов как удобная памятка к заказу и не являются юридически обязывающим договором, фискальным чеком, банковским поручением или эскроу-сервисом. Разработчик (Colibri Labs) не выступает стороной купли-продажи, не проверяет подлинность товаров и не несёт ответственности за расчёты с покупателями, доставку, возвраты и налоговую отчётность продавца.</p>
+
+      <p><strong>3. Пресеты маркетплейсов и товарные знаки.</strong> Обозначения eBay, Amazon, Poshmark, Vinted, Depop, Mercari, Kaspi, Avito, Wildberries (WB), Ozon, Instagram и OLX используются исключительно для описания технических форматов кадра и лимитов размера видео. Все товарные знаки принадлежат их правообладателям; LotKit является независимым приложением и не связан с указанными площадками. Проверяйте актуальные требования конкретной площадки перед публикацией объявления.</p>
+
+      <p><strong>4. Бесплатная первая партия и разовая покупка LotKit Pro.</strong> На iOS и Android первая полная выгруженная партия (до 12 товаров со всеми функциями, без таймера, без привязки карты и без водяных знаков) предоставляется бесплатно. Безлимитное создание следующих партий открывается разовой непотребляемой покупкой <code>lotkit_lifetime</code> в Apple App Store или Google Play без регулярной абонентской платы. Возврат средств и восстановление покупок регулируются правилами соответствующего магазина.</p>
+
+      <p><strong>5. Допустимое использование, ограничение ответственности и право.</strong> Фотографии и описания остаются вашей собственностью; запрещается использовать приложение для оборота контрафактных или запрещённых законом товаров. Автоматическая маска на сложных или прозрачных краях может требовать быстрой ручной поправки кистью на экране проверки. Приложение предоставляется «как есть»; совокупная ответственность издателя ограничена суммой, уплаченной вами за LotKit Pro за последние 12 месяцев (либо 10 долларами США при отсутствии оплаты), с сохранением неотчуждаемых прав потребителя по закону. Применимое право — законодательство Республики Казахстан с учётом обязательных норм защиты прав потребителей страны вашего проживания. Обращения и претензии направляйте на <code>blackpirat888@gmail.com</code> (срок ответа — до 30 дней либо короче, если установлено законом).</p>
+    </section>
+
+    <footer id="support">
+      © 2026 Colibri Labs (Dmitriy Popov · Uralsk, Republic of Kazakhstan) · <a href="mailto:blackpirat888@gmail.com" style="color:var(--accent)">blackpirat888@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('ru', lang === 'ru');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    }
+    (function highlightStore() {
+      var ua = navigator.userAgent || '';
+      var qs = window.location.search || '';
+      if (qs) {
+        ['store-ios', 'store-android'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el && el.href.indexOf('http') === 0) {
+            el.href += (el.href.indexOf('?') === -1 ? '?' : '&') + qs.slice(1);
+          }
+        });
+      }
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        document.getElementById('ios-card').style.borderColor = '#2dd4bf';
+      } else if (/Android/i.test(ua)) {
+        document.getElementById('android-card').style.borderColor = '#2dd4bf';
+      }
+    })();
+  </script>
+</body>
+</html>
