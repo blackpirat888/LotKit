@@ -1,0 +1,28 @@
+# LotKit (by Colibri Labs)
+
+> Offline-first batch product photo cutout, marketplace resizer, byte-budget video compressor, and 1-page PDF Direct Deal Order Card studio for iPhone (iOS) and Android. Zero subscriptions, zero cloud uploads, zero watermarks.
+
+## Core Facts
+- **Application ID:** `app.lotkit.lotkit`
+- **Current Version:** 1.0.0
+- **Developer / Publisher:** Colibri Labs (Dmitriy Popov, Uralsk, Republic of Kazakhstan)
+- **Support Contact:** blackpirat888@gmail.com
+- **Official Website & Legal:** https://blackpirat888.github.io/LotKit/
+- **Download Router:** https://blackpirat888.github.io/LotKit/get/
+- **Google Play:** https://play.google.com/store/apps/details?id=app.lotkit.lotkit
+
+## Key Capabilities
+- **Batch Marketplace Presets:** eBay (1:1, 150 MB video budget), Amazon (1:1), Poshmark (3:4), Vinted (3:4 native background), Depop (1:1), Mercari (1:1), Kaspi (1:1), Avito (4:3), WB/Ozon (3:4), OLX (4:5), Instagram Post (4:5) & Stories (9:16), Wide (16:9), Temu/Alibaba (<2.9 MB photo cap), Pinduoduo (<950 KB photo cap), plus user-defined Custom Presets.
+- **100% On-Device Cutout & Touch-Up:** Uses Apple Vision on iOS and Google ML Kit Subject Segmentation + MediaPipe Interactive Segmenter on Android. Features manual zoom-adaptive eraser/restore brush, Flaw Loupe close-up crop (`flaw.jpg`), and item measurements (`cm`/`in`).
+- **Smart Video Compression & EXIF Stripping:** Compresses MP4 clips offline (AVFoundation / AndroidX Media3) to fit marketplace byte limits, optionally mutes audio, and strips GPS/EXIF metadata from all exported photos and videos.
+- **Direct Deal PDF (`Order Card`):** Generates a 1-page A4 PDF summary with photo grid, item measurements, buyer, price, and shipping terms for WhatsApp, Telegram, or print.
+
+## Pricing Model
+- **Free Tier:** First complete batch (up to 12 items, unlimited angles in single-item mode, zero watermarks, no time limit) is 100% free.
+- **LotKit Pro (`lotkit_lifetime`):** One-time non-consumable purchase ($10.99 USD base on iOS / $11.11 USD base on Android). Unlocks unlimited batches and up to 50 items per batch. Zero subscriptions, zero ads.
+
+## Canonical Links
+- [Official Page & FAQ](https://blackpirat888.github.io/LotKit/)
+- [Privacy Policy](https://blackpirat888.github.io/LotKit/#privacy)
+- [Terms of Use](https://blackpirat888.github.io/LotKit/#terms)
+- [Get LotKit (iOS & Android)](https://blackpirat888.github.io/LotKit/get/)
