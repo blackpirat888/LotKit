@@ -3,160 +3,619 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LotKit — Offline Batch Photo, Video & Deal Studio · Colibri Labs</title>
-  <meta name="description" content="Offline mobile studio for marketplace sellers and resellers: instant background cutout, video compression under marketplace limits, and 1-page PDF Order Cards. One-time purchase, zero cloud uploads." />
-  <link rel="canonical" href="https://blackpirat888.github.io/LotKit/" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "LotKit",
-    "operatingSystem": "iOS, Android",
-    "applicationCategory": "BusinessApplication",
-    "softwareVersion": "1.0.0",
-    "identifier": "app.lotkit.lotkit",
-    "url": "https://blackpirat888.github.io/LotKit/",
-    "author": {
-      "@type": "Organization",
-      "name": "Colibri Labs",
-      "email": "blackpirat888@gmail.com"
-    },
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Free First Batch (up to 12 items)",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "LotKit Pro Lifetime (iOS)",
-        "price": "10.99",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "LotKit Pro Lifetime (Android)",
-        "price": "11.11",
-        "priceCurrency": "USD"
-      }
-    ]
-  }
-  </script>
+  <title>LotKit — Offline Batch Photo, Video & Direct Deal PDF Studio</title>
+  <meta name="description" content="100% offline batch white-background cutout, marketplace resize, byte-budget video compression, EXIF/GPS stripping, and 1-page Direct Deal PDF Order Card." />
+  <meta name="theme-color" content="#0F141A" />
   <style>
     :root {
-      --bg: #0f1419;
-      --card: #182028;
-      --well: #121920;
-      --text: #edf2f7;
-      --muted: #94a3b8;
-      --accent: #2dd4bf;
-      --brand: #134e4a;
-      --border: #26323f;
+      --bg: #0F141A;
+      --card: #161E27;
+      --card-alt: #121920;
+      --border: #25313E;
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --accent-dark: #052623;
+      --text: #EDF2F7;
+      --muted: #94A3B8;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.62;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
     }
-    .brand { display: flex; align-items: center; gap: 14px; }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
     .logo {
-      width: 46px; height: 46px; border-radius: 12px;
-      background: linear-gradient(145deg, #134e4a, #0f766e);
-      border: 1px solid rgba(45, 212, 191, 0.4);
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 21px; color: #f8fafc;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #1E7E72, #13534B);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
     }
-    .brand-meta small { color: var(--muted); display: block; font-size: 13px; }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .brand-sub a { color: var(--muted); }
+    .brand-sub a:hover { color: var(--accent); text-decoration: none; }
+
     .lang-switch {
-      display: inline-flex; border: 1px solid var(--border);
-      border-radius: 999px; overflow: hidden; background: var(--card);
-    }
-    .lang-switch button {
-      background: transparent; color: var(--muted); border: 0;
-      padding: 7px 14px; font-weight: 600; cursor: pointer;
-    }
-    .lang-switch button.active { background: var(--accent); color: #062825; }
-    h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin: 28px 0 12px; }
-    h2 { font-size: 22px; margin: 36px 0 12px; color: #f8fafc; }
-    h3 { font-size: 17px; margin: 20px 0 6px; color: var(--accent); }
-    p { margin: 0 0 14px; color: #dbe3ec; }
-    .lead { font-size: 17px; color: #cbd5e1; }
-    .grid-2, .grid-3 { display: grid; gap: 16px; margin: 22px 0; }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px;
-    }
-    .btn {
-      display: inline-block; margin-top: 10px; padding: 11px 18px;
-      border-radius: 12px; font-weight: 700; text-decoration: none;
-      background: var(--accent); color: #052623;
-    }
-    .btn.secondary {
-      background: transparent; color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-    .note {
-      background: var(--well); border-left: 3px solid var(--accent);
-      padding: 14px 16px; border-radius: 10px; font-size: 14px; color: var(--muted);
-      margin: 18px 0;
-    }
-    nav.toc {
-      display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px;
-    }
-    nav.toc a {
-      color: var(--text); text-decoration: none; font-size: 13px;
-      padding: 7px 12px; border-radius: 999px; background: var(--card);
+      display: inline-flex;
+      background: var(--card);
       border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
     }
-    nav.toc a:hover { border-color: var(--accent); color: var(--accent); }
-    table {
-      width: 100%; border-collapse: collapse; margin: 18px 0;
-      background: var(--card); border-radius: 12px; overflow: hidden;
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Quick nav */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .quick-nav a { color: var(--muted); }
+    .quick-nav a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 36px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    /* Store buttons */
+    .store-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      text-decoration: none !important;
+      min-width: 215px;
+      position: relative;
+    }
+    .store-btn:hover {
+      border-color: var(--accent);
+      background: #1B2530;
+      transform: translateY(-1px);
+    }
+    .store-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--text);
+      flex-shrink: 0;
+    }
+    .store-meta {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.25;
+    }
+    .store-small {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .store-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .soon-tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+    }
+
+    /* Sections & Cards */
+    .section {
+      margin-top: 44px;
+    }
+    .section-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Pricing highlight */
+    .pricing-box {
+      background: linear-gradient(180deg, #16222B 0%, #131B23 100%);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .tier-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .pricing-box h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .pricing-box p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Legal & Support blocks */
+    .legal-card {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .legal-card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .legal-updated {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .legal-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .legal-card li strong {
+      color: var(--text);
+    }
+    .legal-card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+
+    .footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1B2632;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 11px 18px;
+      border-radius: 12px;
       font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 999;
+      text-align: center;
+      max-width: 90vw;
     }
-    th, td {
-      padding: 12px 14px; border-bottom: 1px solid var(--border);
-      text-align: left; vertical-align: top;
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
-    th { color: var(--accent); background: rgba(45, 212, 191, 0.06); }
-    .legal {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px; margin-top: 28px;
-    }
-    .legal p, .legal li { font-size: 14.5px; color: #d5dde7; }
-    footer {
-      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 13px; text-align: center;
-    }
-    [data-lang="ru"] { display: none; }
-    body.ru [data-lang="en"] { display: none; }
-    body.ru [data-lang="ru"] { display: block; }
+
+    [data-lang] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: revert; }
+    html[lang="ru"] [data-lang="ru"] { display: revert; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
+    <!-- Top Bar -->
+    <header class="topbar">
       <div class="brand">
         <div class="logo">L</div>
-        <div class="brand-meta">
-          <strong>LotKit</strong>
-          <small>Colibri Labs · v1.0.0</small>
+        <div>
+          <div class="brand-title">LotKit</div>
+          <div class="brand-sub">
+            <a href="https://blackpirat888.github.io/">Colibri Labs</a> · v1.0.0
+          </div>
         </div>
       </div>
+
       <div class="lang-switch" role="group" aria-label="Language switch">
-        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        <button id="btn-ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
       </div>
+    </header>
+
+    <nav class="quick-nav">
+      <a href="#features"><span data-lang="en">Features</span><span data-lang="ru">Возможности</span></a>
+      <a href="#pricing"><span data-lang="en">Pricing</span><span data-lang="ru">Модель оплаты</span></a>
+      <a href="#privacy"><span data-lang="en">Privacy Policy</span><span data-lang="ru">Конфиденциальность</span></a>
+      <a href="#terms"><span data-lang="en">Terms of Use</span><span data-lang="ru">Условия</span></a>
+      <a href="#support"><span data-lang="en">Support</span><span data-lang="ru">Поддержка</span></a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill">
+        <span>●</span>
+        <span data-lang="en">100% On-Device · Zero Cloud Uploads · Zero Subscriptions</span>
+        <span data-lang="ru">100% на устройстве · Без загрузки в облака · Без подписок</span>
+      </div>
+
+      <h1 data-lang="en">Offline Batch Photo, Video & Direct Deal PDF Studio</h1>
+      <h1 data-lang="ru">Офлайн-студия товарных партий, видео и PDF-бланков сделки</h1>
+
+      <p data-lang="en">
+        Built for marketplace sellers, vintage shops, and resellers. Cut out clean white backgrounds in batches, refine edges with a zoom-adaptive brush, compress product videos to strict megabyte caps, strip home EXIF/GPS metadata, and share a 1-page A4 Deal PDF — entirely offline on your phone.
+      </p>
+      <p data-lang="ru">
+        Инструмент для продавцов маркетплейсов, шоурумов и реселлеров. Вырезайте чистый белый фон партиями, доводите края адаптивной кистью с зумом, сжимайте видео под лимиты площадок, автоматически очищайте домашние GPS-координаты и отправляйте одностраничный бланк заказа Order Card (PDF) — полностью офлайн.
+      </p>
+
+      <div class="store-row">
+        <!-- App Store Button -->
+        <a href="#download-ios" class="store-btn" id="ios-link" onclick="handleStoreClick(event, 'ios')">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+          </svg>
+          <div class="store-meta">
+            <span class="store-small" data-lang="en">Download on the</span>
+            <span class="store-small" data-lang="ru">Загрузите в</span>
+            <span class="store-name">App Store</span>
+          </div>
+          <span class="soon-tag" id="ios-badge"><span data-lang="en">Soon</span><span data-lang="ru">Скоро</span></span>
+        </a>
+
+        <!-- Google Play Button -->
+        <a href="#download-android" class="store-btn" id="android-link" onclick="handleStoreClick(event, 'android')">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+          </svg>
+          <div class="store-meta">
+            <span class="store-small" data-lang="en">Get it on</span>
+            <span class="store-small" data-lang="ru">Доступно в</span>
+            <span class="store-name">Google Play</span>
+          </div>
+          <span class="soon-tag" id="android-badge"><span data-lang="en">Soon</span><span data-lang="ru">Скоро</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <h2 class="section-title">
+        <span data-lang="en">Core Studio Tools</span>
+        <span data-lang="ru">Ключевые инструменты студии</span>
+      </h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">1:1</div>
+          <h3 data-lang="en">Batch Studio & Custom Presets</h3>
+          <h3 data-lang="ru">Студия партий и свои пресеты</h3>
+          <p data-lang="en">Prepare multi-item lots in exact marketplace aspect ratios (1:1, 3:4, 4:5, 4:3, 9:16, 16:9, 2:3) with byte caps, custom presets, and gap-free sequential file numbering.</p>
+          <p data-lang="ru">Готовьте партии товаров в точных пропорциях площадок (1:1, 3:4, 4:5, 4:3, 9:16, 16:9, 2:3) с контролем веса файлов, собственными пресетами и сквозной нумерацией без пропусков.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✦</div>
+          <h3 data-lang="en">On-Device Cutout & Touch-Up</h3>
+          <h3 data-lang="ru">Локальный вырез и Доводчик</h3>
+          <p data-lang="en">Neural white-background segmentation runs strictly on your phone chip. Refine edges with a 1-finger erase/restore brush, 2-finger pinch zoom, Honest Flaw Loupe, and cm/in item measurements.</p>
+          <p data-lang="ru">Нейросетевое отделение фона работает прямо на процессоре смартфона. Доводите края кистью с зумом двумя пальцами, отмечайте нюансы «Лупой дефекта» и сохраняйте мерки в см/in.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">▶</div>
+          <h3 data-lang="en">Video Diet & EXIF/GPS Removal</h3>
+          <h3 data-lang="ru">Сжатие видео и очистка GPS</h3>
+          <p data-lang="en">Compress MP4 clips offline to meet marketplace upload budgets, mute background chatter in one tap, and automatically strip camera EXIF/GPS location data on export.</p>
+          <p data-lang="ru">Сжимайте товарные MP4-ролики офлайн под лимиты мегабайт, убирайте лишний звук одним нажатием и автоматически удаляйте домашние EXIF/GPS-координаты съёмки при экспорте.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">PDF</div>
+          <h3 data-lang="en">1-Page Direct Deal Order Card</h3>
+          <h3 data-lang="ru">PDF-бланк заказа (Order Card)</h3>
+          <p data-lang="en">Closing a direct sale in WhatsApp, Telegram, or email? Generate a clean A4 PDF Order Card with product photo grids, measurements, buyer details, multi-currency price, and shipping terms.</p>
+          <p data-lang="ru">Продаёте напрямую в мессенджерах? Сформируйте аккуратную одностраничную карточку заказа A4 (PDF) с фотосеткой, замерами, покупателем, валютой (₸, ₽, $, €, ¥, ₹) и условиями доставки.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <h2 class="section-title">
+        <span data-lang="en">Honest Pricing — No Subscriptions</span>
+        <span data-lang="ru">Честная модель — никаких подписок</span>
+      </h2>
+      <div class="pricing-box">
+        <div>
+          <span class="tier-badge" data-lang="en">Starter</span>
+          <span class="tier-badge" data-lang="ru">Старт</span>
+          <h3 data-lang="en">First Full Batch Free</h3>
+          <h3 data-lang="ru">Первая полная партия бесплатно</h3>
+          <p data-lang="en">Process and export your complete first batch (up to 12 items, all cutout & touch-up tools, video compression, and Deal PDF) with zero watermarks, no timer, and no payment card required.</p>
+          <p data-lang="ru">Обработайте и выгрузите первую полную партию (до 12 товаров, все инструменты выреза, видео и PDF-бланк сделки) без водяных знаков, без таймера и без привязки банковской карты.</p>
+        </div>
+        <div>
+          <span class="tier-badge">LotKit Pro</span>
+          <h3 data-lang="en">One-Time Lifetime Unlock</h3>
+          <h3 data-lang="ru">Разовая покупка навсегда</h3>
+          <p data-lang="en">Unlock unlimited batches and up to 50 items per batch forever with a single non-consumable purchase via Apple App Store or Google Play. Restorable anytime on your account.</p>
+          <p data-lang="ru">Откройте безлимитное количество партий и до 50 товаров в каждой одной разовой покупкой через App Store или Google Play — без аккаунтов, рекламы и ежемесячных списаний.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Policy -->
+    <section class="section" id="privacy">
+      <div class="legal-card">
+        <h2 data-lang="en">Privacy Policy</h2>
+        <h2 data-lang="ru">Политика конфиденциальности</h2>
+        <div class="legal-updated">
+          <span data-lang="en">Effective date: December 8, 2026 · Data Controller: Colibri Labs</span>
+          <span data-lang="ru">Дата вступления в силу: 8 декабря 2026 г. · Разработчик: Colibri Labs</span>
+        </div>
+
+        <ul data-lang="en">
+          <li><strong>Zero Data Collection:</strong> LotKit does not require registration and does not collect, transmit, store, or sell personal data, product photos, videos, buyer details, or analytics on external servers.</li>
+          <li><strong>100% Local Processing:</strong> Background segmentation, touch-up masks, video compression, and PDF Order Card generation execute exclusively offline on your mobile device using native OS frameworks (Apple Vision / CoreImage / AVFoundation on iOS and Google ML Kit / Media3 Transformer on Android).</li>
+          <li><strong>System Photo Picker & Storage:</strong> LotKit accesses only the specific photos or videos you explicitly select via the system Photo Picker, and writes exported media or PDFs only when you save or share them.</li>
+          <li><strong>Automatic Metadata Hygiene:</strong> Exported JPEG photos and MP4 clips are re-encoded locally without camera EXIF/GPS location coordinates to protect seller privacy.</li>
+          <li><strong>Payments:</strong> Optional one-time Pro purchases (<code>lotkit_lifetime</code>) are processed directly by Apple App Store (StoreKit) or Google Play Billing. LotKit never receives your payment card details.</li>
+        </ul>
+
+        <ul data-lang="ru">
+          <li><strong>Нулевой сбор данных:</strong> LotKit не требует регистрации и не собирает, не передаёт и не хранит на внешних серверах ваши персональные данные, фотографии товаров, видеоролики, данные покупателей или рекламную аналитику.</li>
+          <li><strong>100% локальная обработка:</strong> Вырезание фона, ручная доводка краёв, сжатие видео и генерация PDF-бланка заказа выполняются исключительно офлайн на вашем устройстве силами системных фреймворков ОС.</li>
+          <li><strong>Доступ к медиафайлам:</strong> Приложение получает доступ только к тем кадрам, которые вы сами выбираете через системный Photo Picker, и сохраняет готовые файлы только по вашей команде экспорта.</li>
+          <li><strong>Очистка геометок EXIF/GPS:</strong> При экспорте готовых фото и видео LotKit автоматически исключает координаты места съёмки для защиты приватности продавца.</li>
+          <li><strong>Покупки:</strong> Разовая покупка полной версии (<code>lotkit_lifetime</code>) обрабатывается напрямую системами Apple App Store и Google Play. Разработчик не имеет доступа к платёжным реквизитам.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Terms of Use -->
+    <section class="section" id="terms">
+      <div class="legal-card">
+        <h2 data-lang="en">Terms of Use</h2>
+        <h2 data-lang="ru">Условия использования</h2>
+        <p data-lang="en">
+          LotKit is provided as an independent offline media preparation and order-summary utility. LotKit is not affiliated with, endorsed by, or sponsored by Amazon, eBay, Etsy, Poshmark, Depop, Shopify, Wildberries, Ozon, Kaspi, Avito, or any other marketplace. Sellers remain solely responsible for ensuring that their product images, descriptions, and commercial transactions comply with applicable laws and the rules of their chosen platform.
+        </p>
+        <p data-lang="ru">
+          LotKit предоставляется как независимый локальный инструмент подготовки медиафайлов и бланков заказа. Приложение не аффилировано с какими-либо маркетплейсами или мессенджерами. Пользователь самостоятельно отвечает за соответствие карточек товаров, достоверность описаний и соблюдение правил выбранной торговой площадки и применимого законодательства.
+        </p>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="section" id="support">
+      <div class="legal-card">
+        <h2 data-lang="en">Support & Contact</h2>
+        <h2 data-lang="ru">Поддержка и контакты</h2>
+        <p data-lang="en">
+          Need help with batch presets, restoring your one-time Pro purchase, or sharing feedback? Contact Colibri Labs directly by email — we typically respond within 24–48 hours:
+        </p>
+        <p data-lang="ru">
+          Нужна помощь с пресетами, восстановлением разовой покупки Pro или есть предложения по улучшению LotKit? Напишите напрямую в Colibri Labs — мы отвечаем в течение 24–48 часов:
+        </p>
+        <p style="margin-bottom: 0; font-weight: 700; font-size: 16px;">
+          ✉ <a href="mailto:blackpirat888@gmail.com?subject=LotKit%20Support">blackpirat888@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© 2026 Colibri Labs · LotKit v1.0.0</div>
+      <div>
+        <a href="https://blackpirat888.github.io/">← <span data-lang="en">All Colibri Labs Apps</span><span data-lang="ru">Все приложения Colibri Labs</span></a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Вставим сюда прямые ссылки сразу после публикации в сторах:
+    const APP_STORE_URL = "";
+    const GOOGLE_PLAY_URL = "";
+
+    function setLang(lang) {
+      const normalized = lang === "ru" ? "ru" : "en";
+      document.documentElement.lang = normalized;
+      document.getElementById("btn-en").classList.toggle("active", normalized === "en");
+      document.getElementById("btn-ru").classList.toggle("active", normalized === "ru");
+      try { localStorage.setItem("lotkit_lang", normalized); } catch (_) {}
+    }
+
+    function initButtons() {
+      if (APP_STORE_URL) {
+        document.getElementById("ios-link").href = APP_STORE_URL;
+        document.getElementById("ios-badge").style.display = "none";
+      }
+      if (GOOGLE_PLAY_URL) {
+        document.getElementById("android-link").href = GOOGLE_PLAY_URL;
+        document.getElementById("android-badge").style.display = "none";
+      }
+    }
+
+    let toastTimer;
+    function handleStoreClick(e, platform) {
+      const url = platform === "ios" ? APP_STORE_URL : GOOGLE_PLAY_URL;
+      if (url) return;
+      e.preventDefault();
+      const isRu = document.documentElement.lang === "ru";
+      const storeName = platform === "ios" ? "App Store" : "Google Play";
+      const msg = isRu
+        ? `Релиз LotKit v1.0.0 готовится к публикации в ${storeName}. Ссылка появится здесь сразу после выхода!`
+        : `LotKit v1.0.0 is preparing for release on ${storeName}. Direct link coming very soon!`;
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    (function init() {
+      let saved = null;
+      try { saved = localStorage.getItem("lotkit_lang"); } catch (_) {}
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("lang") === "ru" || params.get("lang") === "en") {
+        setLang(params.get("lang"));
+      } else if (saved) {
+        setLang(saved);
+      } else {
+        setLang("en");
+      }
+      initButtons();
+    })();
+  </script>
+</body>
+</html>
