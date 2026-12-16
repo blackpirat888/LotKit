@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get LotKit · iPhone & Android</title>
+  <title>Get LotKit · iPhone &amp; Android | Colibri Labs</title>
+  <meta name="description" content="Official App Store and Google Play release status for LotKit — 100% offline batch photo, video, and 1-page Deal PDF studio by Colibri Labs." />
+  <link rel="canonical" href="https://blackpirat888.github.io/LotKit/get/" />
   <style>
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center;
@@ -12,7 +14,7 @@
       padding: 20px;
     }
     .box {
-      max-width: 440px; width: 100%; background: #182028;
+      max-width: 460px; width: 100%; background: #182028;
       border: 1px solid #26323f; border-radius: 20px; padding: 28px 24px;
       text-align: center;
     }
@@ -23,28 +25,62 @@
       display: grid; place-items: center; font-size: 26px; font-weight: 800;
     }
     h1 { margin: 0 0 8px; font-size: 24px; }
-    p { margin: 0 0 20px; color: #94a3b8; font-size: 14.5px; line-height: 1.5; }
-    .btn {
-      display: block; width: 100%; box-sizing: border-box;
-      padding: 14px; margin-bottom: 12px; border-radius: 14px;
-      text-decoration: none; font-weight: 700; font-size: 15px;
-      background: #2dd4bf; color: #052623;
+    p { margin: 0 0 18px; color: #94a3b8; font-size: 14.5px; line-height: 1.55; }
+    .status-card {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; box-sizing: border-box;
+      padding: 13px 16px; margin-bottom: 11px; border-radius: 14px;
+      background: #121820; border: 1px solid #2a3847; text-align: left;
     }
-    .btn.alt { background: transparent; color: #2dd4bf; border: 1px solid #2dd4bf; }
-    .links { margin-top: 16px; font-size: 12.5px; color: #94a3b8; }
+    .store-name { font-weight: 700; font-size: 14.5px; color: #edf2f7; }
+    .store-sub { font-size: 12.5px; color: #94a3b8; margin-top: 2px; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14); color: #2dd4bf; border: 1px solid rgba(45, 212, 191, 0.35);
+      white-space: nowrap;
+    }
+    .btn-back {
+      display: inline-block; margin-top: 8px; padding: 11px 18px; border-radius: 12px;
+      background: #2dd4bf; color: #052623; font-weight: 700; font-size: 14.5px; text-decoration: none;
+    }
+    .links { margin-top: 18px; font-size: 12.5px; color: #94a3b8; line-height: 1.7; }
     .links a { color: #94a3b8; }
   </style>
 </head>
 <body>
   <div class="box">
     <div class="logo">L</div>
-    <h1>LotKit</h1>
-    <p>Offline batch photo cutout, video compression & 1-page Deal PDF.<br/>1st batch free · One-time Pro unlock · No subscriptions.</p>
-    <a class="btn" id="ios-btn" href="../index.html">Download for iPhone (App Store)</a>
-    <a class="btn alt" id="and-btn" href="../index.html">Get it for Android (Google Play)</a>
+    <h1>LotKit · Release Status</h1>
+    <p>Offline batch photo cutout, video compression &amp; 1-page Deal PDF.<br/>First batch (up to 12 items) free · One-time Pro unlock · No subscriptions.</p>
+
+    <div class="status-card" id="ios-card">
+      <div>
+        <div class="store-name">iPhone &amp; iPad · App Store</div>
+        <div class="store-sub">v1.0 · Store verification in progress</div>
+      </div>
+      <span class="pill">In Review</span>
+    </div>
+
+    <div class="status-card" id="android-card">
+      <div>
+        <div class="store-name">Android · Google Play</div>
+        <div class="store-sub">v1.0 · Final closed testing phase</div>
+      </div>
+      <span class="pill">Closed Test</span>
+    </div>
+
+    <a class="btn-back" href="../">Explore LotKit Features &amp; Specs</a>
+
     <div class="links">
-      <a href="../index.html#privacy">Privacy Policy</a> · <a href="../index.html#terms">Terms of Use</a>
+      <a href="../remove-gps-listing-photos/">GPS/EXIF Seller Checklist</a> ·
+      <a href="../#privacy">Privacy Policy</a> ·
+      <a href="../#terms">Terms of Use</a>
     </div>
   </div>
+  <script>
+    // Populate live store URLs here upon public release to activate direct buttons:
+    const IOS_STORE_URL = "";
+    const ANDROID_STORE_URL = "";
+  </script>
 </body>
 </html>
