@@ -4,34 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Get LotKit · iPhone &amp; Android | Colibri Labs</title>
-  <meta name="description" content="Official App Store and Google Play release status for LotKit — 100% offline batch photo, video, and 1-page Deal PDF studio by Colibri Labs." />
+  <meta name="description" content="Official App Store and Google Play release status for LotKit — local on-device batch photo, video, clean EXIF/GPS, and 1-page Deal PDF studio by Colibri Labs." />
   <link rel="canonical" href="https://blackpirat888.github.io/LotKit/get/" />
+  <script>(function(){var d=document.documentElement,l=null;try{var q=new URLSearchParams(location.search).get('lang');if(q==='ru'||q==='en'){l=q;localStorage.setItem('lotkit-lang',q)}if(!l)l=localStorage.getItem('lotkit-lang')}catch(e){}if(l!=='ru'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en';d.lang=l})();</script>
   <style>
+    html[lang=en] [lang=ru], html[lang=ru] [lang=en] { display: none !important; }
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center;
       background: #0f1419; color: #edf2f7;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 20px;
+      padding: 20px; box-sizing: border-box;
     }
     .box {
-      max-width: 460px; width: 100%; background: #182028;
-      border: 1px solid #26323f; border-radius: 20px; padding: 28px 24px;
-      text-align: center;
+      max-width: 470px; width: 100%; background: #182028;
+      border: 1px solid #26323f; border-radius: 20px; padding: 24px 22px 26px;
+      text-align: center; box-sizing: border-box;
     }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    }
+    .hub-link {
+      font-size: 13px; font-weight: 700; color: #94a3b8; text-decoration: none;
+    }
+    .hub-link:hover { color: #2dd4bf; }
+    .seg {
+      display: inline-flex; gap: 3px; background: #121820; border: 1px solid #2a3847;
+      border-radius: 10px; padding: 3px;
+    }
+    .seg button {
+      font: inherit; font-size: 12px; font-weight: 700; border: 0; background: none;
+      color: #94a3b8; padding: 4px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .seg button[aria-pressed="true"] { background: #2dd4bf; color: #052623; }
     .logo {
       width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 14px;
       background: linear-gradient(145deg, #134e4a, #0f766e);
       border: 1px solid rgba(45, 212, 191, 0.45);
       display: grid; place-items: center; font-size: 26px; font-weight: 800;
     }
-    h1 { margin: 0 0 8px; font-size: 24px; }
+    h1 { margin: 0 0 8px; font-size: 23px; }
     p { margin: 0 0 18px; color: #94a3b8; font-size: 14.5px; line-height: 1.55; }
     .status-card {
-      display: flex; align-items: center; justify-content: space-between;
-      width: 100%; box-sizing: border-box;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; box-sizing: border-box; text-decoration: none;
       padding: 13px 16px; margin-bottom: 11px; border-radius: 14px;
       background: #121820; border: 1px solid #2a3847; text-align: left;
     }
+    a.status-card:hover { border-color: #2dd4bf; }
     .store-name { font-weight: 700; font-size: 14.5px; color: #edf2f7; }
     .store-sub { font-size: 12.5px; color: #94a3b8; margin-top: 2px; }
     .pill {
@@ -39,48 +58,111 @@
       background: rgba(45, 212, 191, 0.14); color: #2dd4bf; border: 1px solid rgba(45, 212, 191, 0.35);
       white-space: nowrap;
     }
+    .pill.live {
+      background: #2dd4bf; color: #052623; border-color: transparent;
+    }
     .btn-back {
       display: inline-block; margin-top: 8px; padding: 11px 18px; border-radius: 12px;
       background: #2dd4bf; color: #052623; font-weight: 700; font-size: 14.5px; text-decoration: none;
     }
     .links { margin-top: 18px; font-size: 12.5px; color: #94a3b8; line-height: 1.7; }
-    .links a { color: #94a3b8; }
+    .links a { color: #94a3b8; text-decoration: none; }
+    .links a:hover { color: #edf2f7; text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="box">
+    <div class="top-bar">
+      <a class="hub-link" href="https://blackpirat888.github.io/"><span lang="en">← All Apps ↗</span><span lang="ru">← Все приложения ↗</span></a>
+      <div class="seg" id="langSeg"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
+    </div>
     <div class="logo">L</div>
-    <h1>LotKit · Release Status</h1>
-    <p>Offline batch photo cutout, video compression &amp; 1-page Deal PDF.<br/>First batch (up to 12 items) free · One-time Pro unlock · No subscriptions.</p>
+    <h1><span lang="en">LotKit · Release Status</span><span lang="ru">LotKit · Статус релиза</span></h1>
+    <p>
+      <span lang="en">Local batch photo cutout, video compression, clean EXIF/GPS &amp; 1-page Deal PDF.<br/>First batch (up to 12 items) free · One-time Pro unlock · No ads or account.</span>
+      <span lang="ru">Локальная пакетная обтравка фото, сжатие видео, очистка EXIF/GPS и 1-стр. PDF сделки.<br/>Первая партия (до 12 файлов) бесплатно · Разовая покупка Pro · Без рекламы и аккаунта.</span>
+    </p>
 
     <div class="status-card" id="ios-card">
       <div>
         <div class="store-name">iPhone &amp; iPad · App Store</div>
-        <div class="store-sub">v1.0 · Store verification in progress</div>
+        <div class="store-sub" id="ios-sub"><span lang="en">v1.0 · Store verification in progress</span><span lang="ru">v1.0 · Проверка в App Store</span></div>
       </div>
-      <span class="pill">In Review</span>
+      <span class="pill" id="ios-pill"><span lang="en">In Review</span><span lang="ru">На проверке</span></span>
     </div>
 
     <div class="status-card" id="android-card">
       <div>
         <div class="store-name">Android · Google Play</div>
-        <div class="store-sub">v1.0 · Final closed testing phase</div>
+        <div class="store-sub" id="android-sub"><span lang="en">v1.0 · 14-day closed testing phase</span><span lang="ru">v1.0 · Закрытое бета-тестирование (14 дней)</span></div>
       </div>
-      <span class="pill">Closed Test</span>
+      <span class="pill" id="android-pill"><span lang="en">Closed Beta</span><span lang="ru">Закрытая бета</span></span>
     </div>
 
-    <a class="btn-back" href="../">Explore LotKit Features &amp; Specs</a>
+    <a class="btn-back" href="../"><span lang="en">Explore LotKit Features &amp; Specs</span><span lang="ru">Описание и возможности LotKit</span></a>
 
     <div class="links">
-      <a href="../remove-gps-listing-photos/">GPS/EXIF Seller Checklist</a> ·
-      <a href="../#privacy">Privacy Policy</a> ·
-      <a href="../#terms">Terms of Use</a>
+      <a href="../remove-gps-listing-photos/"><span lang="en">GPS/EXIF Seller Checklist</span><span lang="ru">Гид по очистке GPS/EXIF</span></a> ·
+      <a href="../#privacy"><span lang="en">Privacy Policy</span><span lang="ru">Конфиденциальность</span></a> ·
+      <a href="../#terms"><span lang="en">Terms</span><span lang="ru">Условия</span></a> ·
+      <a href="https://blackpirat888.github.io/"><span lang="en">All Apps ↗</span><span lang="ru">Все приложения ↗</span></a>
     </div>
   </div>
   <script>
-    // Populate live store URLs here upon public release to activate direct buttons:
-    const IOS_STORE_URL = "";
-    const ANDROID_STORE_URL = "";
+    (function () {
+      // Populate live store IDs/URLs here upon public release to activate direct buttons automatically:
+      var IOS_APP_ID = "";        // e.g. "6850000000"
+      var ANDROID_LIVE = false;   // flip to true once Google Play Production is live
+      var ANDROID_PACKAGE = "app.lotkit.lotkit";
+
+      var D = document.documentElement;
+      var q = new URLSearchParams(location.search);
+      var ct = q.get("ct") || q.get("utm_campaign") || "";
+
+      if (/^\d{6,}$/.test(IOS_APP_ID)) {
+        var iosCard = document.getElementById("ios-card");
+        var link = document.createElement("a");
+        link.className = "status-card";
+        link.href = "https://apps.apple.com/app/id" + IOS_APP_ID + (ct ? "?ct=" + encodeURIComponent(ct.slice(0, 40)) + "&mt=8" : "");
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.innerHTML = iosCard.innerHTML;
+        iosCard.replaceWith(link);
+        document.getElementById("ios-sub").innerHTML = '<span lang="en">iPhone &amp; iPad · Available now</span><span lang="ru">iPhone и iPad · Доступно в App Store</span>';
+        var ip = document.getElementById("ios-pill");
+        ip.className = "pill live";
+        ip.innerHTML = '<span lang="en">Download ↗</span><span lang="ru">Скачать ↗</span>';
+      }
+
+      if (ANDROID_LIVE) {
+        var andCard = document.getElementById("android-card");
+        var aLink = document.createElement("a");
+        aLink.className = "status-card";
+        aLink.href = "https://play.google.com/store/apps/details?id=" + ANDROID_PACKAGE + (ct ? "&referrer=" + encodeURIComponent("utm_campaign=" + ct) : "");
+        aLink.target = "_blank";
+        aLink.rel = "noopener";
+        aLink.innerHTML = andCard.innerHTML;
+        andCard.replaceWith(aLink);
+        document.getElementById("android-sub").innerHTML = '<span lang="en">Android · Available on Google Play</span><span lang="ru">Android · Доступно в Google Play</span>';
+        var ap = document.getElementById("android-pill");
+        ap.className = "pill live";
+        ap.innerHTML = '<span lang="en">Google Play ↗</span><span lang="ru">Google Play ↗</span>';
+      }
+
+      function syncLang() {
+        document.querySelectorAll("#langSeg button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-lang") === D.lang ? "true" : "false");
+        });
+      }
+      document.getElementById("langSeg").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-lang]");
+        if (!b) return;
+        D.lang = b.getAttribute("data-lang");
+        try { localStorage.setItem("lotkit-lang", D.lang); } catch (err) {}
+        syncLang();
+      });
+      syncLang();
+    })();
   </script>
 </body>
 </html>
