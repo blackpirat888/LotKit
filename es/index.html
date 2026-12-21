@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LotKit — Estudio Offline por Lotes de Fotos, Vídeo, Limpieza GPS y PDF de Pedido</title>
+  <meta name="description" content="Recorte de fondo blanco por lotes 100 % offline, orden con insignia COVER, compresión de vídeo por límite de MB, borrado EXIF/GPS y ficha PDF A4 de venta directa." />
+  <meta name="theme-color" content="#0F141A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E7E72'/%3E%3Cstop offset='100%25' stop-color='%2313534B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)' stroke='%232DD4BF' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='32' fill='%23FFFFFF'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://blackpirat888.github.io/LotKit/es/" />
+  <link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/LotKit/" />
+  <link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/LotKit/ru/" />
+  <link rel="alternate" hreflang="de" href="https://blackpirat888.github.io/LotKit/de/" />
+  <link rel="alternate" hreflang="es" href="https://blackpirat888.github.io/LotKit/es/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://blackpirat888.github.io/LotKit/zh/" />
+  <link rel="alternate" hreflang="ja" href="https://blackpirat888.github.io/LotKit/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://blackpirat888.github.io/LotKit/ko/" />
+  <link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/LotKit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LotKit · Colibri Labs" />
+  <meta property="og:title" content="LotKit — Estudio Offline por Lotes de Fotos, Vídeo, Limpieza GPS y PDF de Pedido" />
+  <meta property="og:description" content="Recorte de fondo blanco por lotes 100 % offline, orden con insignia COVER, compresión de vídeo por límite de MB, borrado EXIF/GPS y ficha PDF A4 de venta directa." />
+  <meta property="og:url" content="https://blackpirat888.github.io/LotKit/es/" />
+  <meta property="og:image" content="https://blackpirat888.github.io/LotKit/assets/og-cover.png" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LotKit — Estudio Offline por Lotes de Fotos, Vídeo, Limpieza GPS y PDF de Pedido" />
+  <meta name="twitter:description" content="Recorte de fondo blanco por lotes 100 % offline, orden con insignia COVER, compresión de vídeo por límite de MB, borrado EXIF/GPS y ficha PDF A4 de venta directa." />
+  <meta name="twitter:image" content="https://blackpirat888.github.io/LotKit/assets/og-cover.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://blackpirat888.github.io/LotKit/#software",
+  "name": "LotKit",
+  "url": "https://blackpirat888.github.io/LotKit/es/",
+  "image": "https://blackpirat888.github.io/LotKit/assets/og-cover.png",
+  "description": "Recorte de fondo blanco por lotes 100 % offline, orden con insignia COVER, compresión de vídeo por límite de MB, borrado EXIF/GPS y ficha PDF A4 de venta directa.",
+  "applicationCategory": "MultimediaApplication",
+  "inLanguage": "es",
+  "availableLanguage": [
+    "en",
+    "ru",
+    "de",
+    "es",
+    "zh-Hans",
+    "ja",
+    "ko"
+  ],
+  "operatingSystem": "Android, iOS",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Colibri Labs",
+    "url": "https://blackpirat888.github.io/"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free Starter (First Full Batch up to 12 Items)",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://blackpirat888.github.io/LotKit/es/"
+    },
+    {
+      "@type": "Offer",
+      "name": "LotKit Pro Lifetime (Android)",
+      "price": "11.11",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "LotKit Pro Lifetime (iOS)",
+      "price": "10.99",
+      "priceCurrency": "USD"
+    }
+  ],
+  "dateModified": "2026-12-21"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿LotKit sube las fotos o vídeos de mis productos a servidores en la nube?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jamás. Todo el recorte de fondo, retoque con pincel, compresión de vídeo MP4, borrado EXIF/GPS y creación del PDF A4 ocurre 100 % localmente en tu iPhone, iPad o Android."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué es importante borrar los metadatos EXIF/GPS antes de vender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las fotos originales del móvil guardan las coordenadas GPS exactas de tu domicilio, fecha y serie de cámara. LotKit recodifica los JPEG y MP4 exportados sin etiquetas de ubicación antes de que los subas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué proporciones y límites de plataformas vienen incluidos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Incluye preajustes para eBay (1:1, vídeo 150 MB), Amazon (1:1), Vinted (3:4 fondo natural), Poshmark (3:4), Depop, Mercari, Temu/Alibaba (<2,9 MB), Pinduoduo (<950 KB), Instagram (4:5 y 9:16), además de preajustes personalizados."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hay suscripción mensual o marca de agua en el lote gratuito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cero suscripciones y cero marcas de agua. Tu primer lote completo de hasta 12 artículos es totalmente gratuito con todas las funciones; LotKit Pro es un único pago permanente."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #0F141A;
+      --card: #161E27;
+      --card-alt: #121920;
+      --border: #25313E;
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --accent-dark: #052623;
+      --gold: #F5C76B;
+      --text: #EDF2F7;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", Helvetica, Arial, sans-serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 26px 20px 72px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; text-decoration: none !important; color: var(--text); }
+    .logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(145deg, #1E7E72, #13534B);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 22px; color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); flex-shrink: 0;
+    }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+    .brand-sub { font-size: 13px; color: var(--muted); }
+    .brand-sub a { color: var(--muted); }
+    .brand-sub a:hover { color: var(--accent); text-decoration: none; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .cl-hub-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 750; text-decoration: none !important;
+      color: var(--gold); background: rgba(245, 199, 107, 0.1);
+      border: 1px solid rgba(245, 199, 107, 0.34); transition: 0.15s ease; white-space: nowrap;
+    }
+    .cl-hub-pill:hover { background: rgba(245, 199, 107, 0.2); border-color: var(--gold); }
+    .lang-switch {
+      display: inline-flex; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 12.5px; padding: 5px 11px;
+      border-radius: 999px; cursor: pointer; transition: all 0.16s ease;
+      text-decoration: none !important; display: inline-flex; align-items: center;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--accent); color: var(--accent-dark); }
+    .quick-nav {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      margin-top: 15px; font-size: 13.5px; color: var(--muted);
+    }
+    .quick-nav a { color: var(--muted); font-weight: 500; }
+    .quick-nav a:hover { color: var(--accent); text-decoration: none; }
+    .hero { padding: 40px 0 32px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(27px, 4.4vw, 41px); line-height: 1.18;
+      letter-spacing: -0.02em; font-weight: 800; margin-bottom: 15px;
+    }
+    .hero p { font-size: 16.5px; color: var(--muted); max-width: 760px; margin-bottom: 26px; }
+    .store-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 17px; color: var(--text);
+      cursor: pointer; transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      text-decoration: none !important; min-width: 215px;
+    }
+    .store-btn:hover { border-color: var(--accent); background: #1B2530; transform: translateY(-1px); }
+    .store-btn svg { width: 25px; height: 25px; fill: var(--text); flex-shrink: 0; }
+    .store-meta { display: flex; flex-direction: column; text-align: left; line-height: 1.25; }
+    .store-small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .store-name { font-size: 15.5px; font-weight: 700; }
+    .soon-tag {
+      margin-left: auto; font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12); color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.28); white-space: nowrap;
+    }
+    .status-link-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 12px 16px; border-radius: 13px; font-size: 13.5px; font-weight: 700;
+      background: rgba(45, 212, 191, 0.09); border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--accent); text-decoration: none !important; transition: 0.15s ease;
+    }
+    .status-link-btn:hover { background: rgba(45, 212, 191, 0.18); border-color: var(--accent); }
+    .section { margin-top: 42px; }
+    .section-title { font-size: 21px; font-weight: 750; margin-bottom: 16px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 13px; font-size: 16px; font-weight: 800;
+    }
+    .card h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    .guide-banner {
+      margin-top: 34px; padding: 22px 24px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(22, 36, 44, 0.96), rgba(16, 26, 33, 0.98));
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .guide-banner-kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+    }
+    .guide-banner h3 { font-size: 18px; font-weight: 750; margin-bottom: 5px; color: #fff; }
+    .guide-banner p { font-size: 14px; color: var(--muted); max-width: 610px; }
+    .guide-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 11px 17px; border-radius: 12px;
+      background: var(--accent); color: var(--accent-dark) !important;
+      font-weight: 750; font-size: 14px; text-decoration: none !important; white-space: nowrap;
+    }
+    .guide-cta:hover { filter: brightness(1.08); }
+    .pricing-box {
+      background: linear-gradient(180deg, #16222B 0%, #131B23 100%);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      border-radius: 16px; padding: 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px;
+    }
+    .tier-badge {
+      display: inline-block; font-size: 11.5px; font-weight: 750;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--accent); margin-bottom: 6px;
+    }
+    .pricing-box h3 { font-size: 18px; margin-bottom: 6px; }
+    .pricing-box p { font-size: 14.5px; color: var(--muted); }
+    .faq-list { display: grid; gap: 13px; }
+    .faq-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .faq-item h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { font-size: 14.5px; color: var(--muted); }
+    .legal-card {
+      background: var(--card-alt); border: 1px solid var(--border);
+      border-radius: 16px; padding: 25px;
+    }
+    .legal-card h2 { font-size: 20px; margin-bottom: 6px; }
+    .legal-updated { font-size: 12.5px; color: var(--muted); margin-bottom: 15px; }
+    .legal-card ul {
+      padding-left: 18px; display: flex; flex-direction: column;
+      gap: 10px; color: var(--muted); font-size: 14.5px;
+    }
+    .legal-card li strong { color: var(--text); }
+    .legal-card p { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
+    .cl-eco {
+      margin: 40px 0 18px; padding: 22px; border-radius: 18px;
+      background: linear-gradient(145deg, rgba(17, 27, 34, 0.95), rgba(10, 16, 20, 0.97));
+      border: 1px solid rgba(245, 199, 107, 0.28); color: #f4faf7;
+    }
+    .cl-eco-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .cl-eco-kicker {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #6ee7b7; display: block; margin-bottom: 3px;
+    }
+    .cl-eco-title { margin: 0; font-size: 18.5px; line-height: 1.25; color: #ffffff; }
+    .cl-eco-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 11px; font-size: 13.5px; font-weight: 750;
+      text-decoration: none !important; color: #102124 !important;
+      background: linear-gradient(120deg, #fff3c4, #f5c76b 68%, #d4a13e);
+      white-space: nowrap; transition: 0.15s ease;
+    }
+    .cl-eco-cta:hover { filter: brightness(1.07); }
+    .cl-eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .cl-eco-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 13px 14px; border-radius: 13px; text-decoration: none !important;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(110, 231, 183, 0.18);
+      color: #f4faf7; transition: 0.15s ease;
+    }
+    .cl-eco-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .cl-eco-card strong { font-size: 14.5px; color: var(--gold); display: block; margin-bottom: 4px; }
+    .cl-eco-card span { font-size: 12.8px; line-height: 1.42; color: #bdd2cc; }
+    .cl-eco-tag { margin-top: 9px; font-size: 11.5px; font-weight: 750; color: #6ee7b7; display: inline-block; }
+    .footer {
+      margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 12px; font-size: 13px; color: var(--muted);
+    }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1B2632; color: var(--text); border: 1px solid var(--accent);
+      padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 999; text-align: center; max-width: 92vw;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .article-lead {
+      border-left: 4px solid var(--accent); padding-left: 18px;
+      font-size: 18px; color: var(--text); margin-bottom: 28px;
+    }
+    .guide-step {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 15px; padding: 20px 22px; margin-bottom: 14px;
+    }
+    .guide-step h2 { font-size: 18px; font-weight: 750; margin-bottom: 7px; color: var(--text); }
+    .guide-step p { font-size: 15px; color: var(--muted); }
+    @media (max-width: 720px) { .cl-eco-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">L</div>
+        <div>
+          <div class="brand-title">LotKit</div>
+          <div class="brand-sub"><a href="https://blackpirat888.github.io/">Colibri Labs</a> · v1.0</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="cl-hub-pill" href="https://blackpirat888.github.io/" target="_blank" rel="noopener">Todas las apps ↗</a>
+        <nav class="lang-switch" aria-label="Language switcher"><a class="lang-btn" href="../" hreflang="en">EN</a><a class="lang-btn" href="../ru/" hreflang="ru">RU</a><a class="lang-btn" href="../de/" hreflang="de">DE</a><a class="lang-btn active" href="../es/" hreflang="es" aria-current="page">ES</a><a class="lang-btn" href="../zh/" hreflang="zh-Hans">中文</a><a class="lang-btn" href="../ja/" hreflang="ja">日本語</a><a class="lang-btn" href="../ko/" hreflang="ko">한국어</a></nav>
+      </div>
+    </header>
+
+    <nav class="quick-nav" aria-label="Section navigation">
+      <a href="#features">Funciones</a>
+      <a href="#pricing">Precios</a>
+      <a href="./remove-gps-listing-photos/">Guía de privacidad GPS/EXIF</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#privacy">Privacidad</a>
+      <a href="#terms">Términos</a>
+      <a href="#support">Soporte</a>
+    </nav>
+
+    <section class="hero">
+      <div class="pill"><span>●</span><span>100 % en tu dispositivo · Cero subidas a la nube · Sin suscripciones</span></div>
+      <h1>Estudio Offline por Lotes de Fotos, Vídeo y Ficha PDF de Venta</h1>
+      <p>Creado para vendedores de marketplaces, tiendas vintage y revendedores en Wallapop, Vinted, Mercado Libre y eBay. Recorta fondos blancos en lote, ordena tus fotos con insignia COVER, retoca bordes con pincel adaptable al zoom, comprime vídeos al límite de megabytes, elimina coordenadas EXIF/GPS de tu casa y genera una ficha PDF A4 de pedido — totalmente sin conexión.</p>
+
+      <div class="store-row">
+        <a href="#download-ios" class="store-btn" id="ios-link" data-platform="ios">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+          </svg>
+          <div class="store-meta">
+            <span class="store-small">Consíguelo en el</span>
+            <span class="store-name">App Store</span>
+          </div>
+          <span class="soon-tag" id="ios-badge">En revisión</span>
+        </a>
+
+        <a href="#download-android" class="store-btn" id="android-link" data-platform="android">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+          </svg>
+          <div class="store-meta">
+            <span class="store-small">Disponible en</span>
+            <span class="store-name">Google Play</span>
+          </div>
+          <span class="soon-tag" id="android-badge">Beta cerrada</span>
+        </a>
+
+        <a href="../get/?lang=es" class="status-link-btn">Estado del lanzamiento (/get/) →</a>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2 class="section-title">Herramientas principales del estudio</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">1:1</div>
+          <h3>Estudio por lotes, insignia COVER y ajustes</h3>
+          <p>Prepara lotes completos ordenando con arrastrar y soltar, foto principal COVER, proporciones exactas (1:1, 3:4, 4:5, 4:3, 9:16, 16:9, 2:3), límites de peso (eBay, Amazon, Vinted, Wallapop, Temu &lt;2,9 MB) y numeración continua.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✦</div>
+          <h3>Recorte en el chip y retoque preciso</h3>
+          <p>La segmentación neuronal de fondo blanco se ejecuta en el procesador de tu móvil. Perfecciona bordes con pincel de borrar/restaurar, zoom a dos dedos, Lupa de desperfectos honestos y medidas en cm/in.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">▶</div>
+          <h3>Compresión de vídeo y limpieza EXIF/GPS</h3>
+          <p>Comprime clips MP4 sin conexión para cumplir límites de marketplaces y WhatsApp, silencia el ruido ambiente en un toque y borra automáticamente las coordenadas GPS de captura al exportar.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">PDF</div>
+          <h3>Ficha PDF A4 de venta directa (Order Card)</h3>
+          <p>¿Cierras ventas por WhatsApp, Telegram o correo? Genera en segundos una ficha PDF A4 limpia con cuadrícula de fotos, medidas, comprador, precio multidivisa, SKU y condiciones de envío.</p>
+        </div>
+      </div>
+
+      <div class="guide-banner" id="guide-open">
+        <div>
+          <div class="guide-banner-kicker">GUÍA GRATUITA DE PRIVACIDAD PARA VENDEDORES</div>
+          <h3>Cómo comprobar y eliminar la ubicación GPS doméstica de tus fotos de venta</h3>
+          <p>Lista práctica paso a paso para verificar copias exportadas sin conexión, limpiar metadatos EXIF/GPS y revisar pistas visuales antes de publicar anuncios.</p>
+        </div>
+        <a class="guide-cta" href="./remove-gps-listing-photos/">Leer guía de seguridad GPS/EXIF →</a>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2 class="section-title">Precio honesto — Cero suscripciones</h2>
+      <div class="pricing-box">
+        <div>
+          <span class="tier-badge">Inicial ($0)</span>
+          <h3>Primer lote completo gratis</h3>
+          <p>Procesa y exporta tu primer lote completo (hasta 12 artículos, recorte, retoque, orden COVER, compresión de vídeo y PDF de pedido) sin marcas de agua, sin límite de tiempo y sin tarjeta.</p>
+        </div>
+        <div>
+          <span class="tier-badge">LotKit Pro</span>
+          <h3>Pago único de por vida</h3>
+          <p>Desbloquea lotes ilimitados y hasta 50 artículos por lote para siempre con una sola compra ($10.99 USD base en iOS / $11.11 USD base en Android) en App Store o Google Play.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+      <div class="faq-list">
+        <div class="faq-item"><h3>¿LotKit sube las fotos o vídeos de mis productos a servidores en la nube?</h3><p>Jamás. Todo el recorte de fondo, retoque con pincel, compresión de vídeo MP4, borrado EXIF/GPS y creación del PDF A4 ocurre 100 % localmente en tu iPhone, iPad o Android.</p></div>
+        <div class="faq-item"><h3>¿Por qué es importante borrar los metadatos EXIF/GPS antes de vender?</h3><p>Las fotos originales del móvil guardan las coordenadas GPS exactas de tu domicilio, fecha y serie de cámara. LotKit recodifica los JPEG y MP4 exportados sin etiquetas de ubicación antes de que los subas.</p></div>
+        <div class="faq-item"><h3>¿Qué proporciones y límites de plataformas vienen incluidos?</h3><p>Incluye preajustes para eBay (1:1, vídeo 150 MB), Amazon (1:1), Vinted (3:4 fondo natural), Poshmark (3:4), Depop, Mercari, Temu/Alibaba (&lt;2,9 MB), Pinduoduo (&lt;950 KB), Instagram (4:5 y 9:16), además de preajustes personalizados.</p></div>
+        <div class="faq-item"><h3>¿Hay suscripción mensual o marca de agua en el lote gratuito?</h3><p>Cero suscripciones y cero marcas de agua. Tu primer lote completo de hasta 12 artículos es totalmente gratuito con todas las funciones; LotKit Pro es un único pago permanente.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="legal-card">
+        <h2>Política de privacidad</h2>
+        <div class="legal-updated">Fecha de entrada en vigor: 8 de diciembre de 2026 · Responsable: Colibri Labs</div>
+        <ul>
+          <li><strong>Cero recopilación de datos:</strong> LotKit no requiere registro y no recopila, transmite, almacena ni vende datos personales, fotos de productos, vídeos, datos de compradores ni analíticas en servidores externos.</li>
+          <li><strong>Procesamiento 100 % local:</strong> La segmentación de fondo, máscaras de retoque, compresión de vídeo y generación de PDF se ejecutan exclusivamente sin conexión mediante marcos nativos del sistema (Apple Vision / AVFoundation en iOS y Google ML Kit / Media3 en Android).</li>
+          <li><strong>Selector del sistema y almacenamiento:</strong> LotKit solo accede a las fotos o vídeos que eliges explícitamente en el selector del sistema y guarda archivos únicamente cuando decides exportarlos o compartirlos.</li>
+          <li><strong>Higiene automática de metadatos:</strong> Las fotos JPEG y clips MP4 exportados se recodifican localmente sin coordenadas EXIF/GPS para proteger la privacidad del vendedor.</li>
+          <li><strong>Pagos:</strong> La compra única opcional (<code>lotkit_lifetime</code>) es procesada directamente por Apple App Store o Google Play Billing. LotKit nunca recibe los datos de tu tarjeta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="terms">
+      <div class="legal-card">
+        <h2>Términos de uso</h2>
+        <p style="margin-bottom:0">LotKit se proporciona como herramienta independiente sin conexión para preparar medios y resúmenes de pedido. LotKit no está afiliada ni respaldada por Amazon, eBay, Wallapop, Vinted, Mercado Libre, Etsy, Poshmark, Depop, Shopify, Temu ni ningún otro marketplace. El vendedor es el único responsable de cumplir la normativa y las reglas de cada plataforma.</p>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="legal-card">
+        <h2>Soporte y contacto</h2>
+        <p>¿Necesitas ayuda con preajustes por lotes, restaurar tu compra única Pro o enviar sugerencias? Escribe directamente a Colibri Labs — respondemos habitualmente en 24–48 horas:</p>
+        <p style="margin-bottom:0;font-weight:700;font-size:16px">
+          ✉ <a href="mailto:blackpirat888@gmail.com?subject=LotKit%20Support">blackpirat888@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+    <aside class="cl-eco" aria-label="Colibri Labs Ecosystem">
+      <div class="cl-eco-top">
+        <div>
+          <span class="cl-eco-kicker">COLIBRI LABS · ECOSISTEMA 100 % OFFLINE-FIRST</span>
+          <h2 class="cl-eco-title">Descubre otras herramientas privadas de Colibri Labs</h2>
+        </div>
+        <a class="cl-eco-cta" href="https://blackpirat888.github.io/" target="_blank" rel="noopener">Todas las apps de Colibri Labs →</a>
+      </div>
+      <div class="cl-eco-grid">
+      <a class="cl-eco-card" href="https://blackpirat888.github.io/OnSitePair/es/" target="_blank" rel="noopener">
+        <div>
+          <strong>OnSite Pair</strong>
+          <span>Prueba fotográfica Antes/Después con guía de ángulo y actas PDF SHA-256 firmadas en pantalla.</span>
+        </div>
+        <b class="cl-eco-tag">App + Herramienta 4:5 ↗</b>
+      </a>
+      <a class="cl-eco-card" href="https://blackpirat888.github.io/ProofRoster/es/" target="_blank" rel="noopener">
+        <div>
+          <strong>ProofRoster v2.0</strong>
+          <span>Revisión gratuita de listas de tallas y aprobación #proof sin servidor para 10 plantillas.</span>
+        </div>
+        <b class="cl-eco-tag">Web App Gratis ($0) ↗</b>
+      </a>
+      <a class="cl-eco-card" href="https://blackpirat888.github.io/StencilScale/es/" target="_blank" rel="noopener">
+        <div>
+          <strong>StencilScale 1:1</strong>
+          <span>Plantillas a escala real 1:1, calibración kx/ky en 10 s y mosaico PDF hasta 6×6 hojas.</span>
+        </div>
+        <b class="cl-eco-tag">En App Store ↗</b>
+      </a>
+      </div>
+    </aside>
+
+    <footer class="footer">
+      <div>© 2026–2027 Colibri Labs · LotKit (<code>app.lotkit.lotkit</code>)</div>
+      <div><a href="https://blackpirat888.github.io/">← Todas las aplicaciones de Colibri Labs</a></div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var APP_STORE_URL = "";
+      var GOOGLE_PLAY_URL = "";
+      var MSG_IOS = "LotKit v1.0 para iPhone y iPad está actualmente en revisión de App Store. ¡El enlace directo estará activo tras su aprobación!";
+      var MSG_ANDROID = "LotKit v1.0 para Android está en su fase de prueba cerrada de 14 días en Google Play. ¡Enlace directo muy pronto!";
+      var toastTimer = null;
+
+      try { localStorage.setItem("lotkit_lang", "es"); } catch (e) {}
+
+      var iosLink = document.getElementById("ios-link");
+      var androidLink = document.getElementById("android-link");
+      if (APP_STORE_URL) {
+        iosLink.href = APP_STORE_URL;
+        document.getElementById("ios-badge").style.display = "none";
+      }
+      if (GOOGLE_PLAY_URL) {
+        androidLink.href = GOOGLE_PLAY_URL;
+        document.getElementById("android-badge").style.display = "none";
+      }
+
+      function onStoreClick(e) {
+        var platform = e.currentTarget.getAttribute("data-platform");
+        var url = platform === "ios" ? APP_STORE_URL : GOOGLE_PLAY_URL;
+        if (url) return;
+        e.preventDefault();
+        var toast = document.getElementById("toast");
+        toast.textContent = platform === "ios" ? MSG_IOS : MSG_ANDROID;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3400);
+      }
+
+      iosLink.addEventListener("click", onStoreClick);
+      androidLink.addEventListener("click", onStoreClick);
+    })();
+  </script>
+</body>
+</html>

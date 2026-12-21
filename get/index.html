@@ -3,50 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get LotKit · iPhone &amp; Android | Colibri Labs</title>
+  <title>Get LotKit · iPhone &amp; Android Release Status | Colibri Labs</title>
   <meta name="description" content="Official App Store and Google Play release status for LotKit — local on-device batch photo, video, clean EXIF/GPS, and 1-page Deal PDF studio by Colibri Labs." />
+  <meta name="theme-color" content="#0F141A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E7E72'/%3E%3Cstop offset='100%25' stop-color='%2313534B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)' stroke='%232DD4BF' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='32' fill='%23FFFFFF'%3EL%3C/text%3E%3C/svg%3E" />
   <link rel="canonical" href="https://blackpirat888.github.io/LotKit/get/" />
-  <script>(function(){var d=document.documentElement,l=null;try{var q=new URLSearchParams(location.search).get('lang');if(q==='ru'||q==='en'){l=q;localStorage.setItem('lotkit-lang',q)}if(!l)l=localStorage.getItem('lotkit-lang')}catch(e){}if(l!=='ru'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en';d.lang=l})();</script>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Get LotKit · iPhone &amp; Android Release Status | Colibri Labs" />
+  <meta property="og:description" content="Official App Store and Google Play release status for LotKit — local on-device batch photo, video, clean EXIF/GPS, and 1-page Deal PDF studio by Colibri Labs." />
+  <meta property="og:url" content="https://blackpirat888.github.io/LotKit/get/" />
+  <meta property="og:image" content="https://blackpirat888.github.io/LotKit/assets/og-cover.png" />
   <style>
-    html[lang=en] [lang=ru], html[lang=ru] [lang=en] { display: none !important; }
+    * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center;
       background: #0f1419; color: #edf2f7;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 20px; box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+      padding: 20px;
     }
     .box {
-      max-width: 470px; width: 100%; background: #182028;
+      max-width: 530px; width: 100%; background: #182028;
       border: 1px solid #26323f; border-radius: 20px; padding: 24px 22px 26px;
-      text-align: center; box-sizing: border-box;
+      text-align: center;
     }
     .top-bar {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
     }
     .hub-link {
-      font-size: 13px; font-weight: 700; color: #94a3b8; text-decoration: none;
+      font-size: 12.5px; font-weight: 750; color: #f5c76b; text-decoration: none;
+      padding: 5px 11px; border-radius: 999px; background: rgba(245, 199, 107, 0.1);
+      border: 1px solid rgba(245, 199, 107, 0.34);
     }
-    .hub-link:hover { color: #2dd4bf; }
+    .hub-link:hover { background: rgba(245, 199, 107, 0.2); }
     .seg {
-      display: inline-flex; gap: 3px; background: #121820; border: 1px solid #2a3847;
-      border-radius: 10px; padding: 3px;
+      display: inline-flex; flex-wrap: wrap; gap: 2px; background: #121820;
+      border: 1px solid #2a3847; border-radius: 10px; padding: 3px;
     }
     .seg button {
-      font: inherit; font-size: 12px; font-weight: 700; border: 0; background: none;
-      color: #94a3b8; padding: 4px 10px; border-radius: 7px; cursor: pointer;
+      font: inherit; font-size: 11.5px; font-weight: 700; border: 0; background: none;
+      color: #94a3b8; padding: 4px 8px; border-radius: 7px; cursor: pointer;
     }
     .seg button[aria-pressed="true"] { background: #2dd4bf; color: #052623; }
     .logo {
       width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 14px;
       background: linear-gradient(145deg, #134e4a, #0f766e);
       border: 1px solid rgba(45, 212, 191, 0.45);
-      display: grid; place-items: center; font-size: 26px; font-weight: 800;
+      display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #fff;
     }
     h1 { margin: 0 0 8px; font-size: 23px; }
     p { margin: 0 0 18px; color: #94a3b8; font-size: 14.5px; line-height: 1.55; }
     .status-card {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      width: 100%; box-sizing: border-box; text-decoration: none;
+      width: 100%; text-decoration: none;
       padding: 13px 16px; margin-bottom: 11px; border-radius: 14px;
       background: #121820; border: 1px solid #2a3847; text-align: left;
     }
@@ -58,12 +67,10 @@
       background: rgba(45, 212, 191, 0.14); color: #2dd4bf; border: 1px solid rgba(45, 212, 191, 0.35);
       white-space: nowrap;
     }
-    .pill.live {
-      background: #2dd4bf; color: #052623; border-color: transparent;
-    }
+    .pill.live { background: #2dd4bf; color: #052623; border-color: transparent; }
     .btn-back {
       display: inline-block; margin-top: 8px; padding: 11px 18px; border-radius: 12px;
-      background: #2dd4bf; color: #052623; font-weight: 700; font-size: 14.5px; text-decoration: none;
+      background: #2dd4bf; color: #052623; font-weight: 750; font-size: 14.5px; text-decoration: none;
     }
     .links { margin-top: 18px; font-size: 12.5px; color: #94a3b8; line-height: 1.7; }
     .links a { color: #94a3b8; text-decoration: none; }
@@ -73,95 +80,120 @@
 <body>
   <div class="box">
     <div class="top-bar">
-      <a class="hub-link" href="https://blackpirat888.github.io/"><span lang="en">← All Apps ↗</span><span lang="ru">← Все приложения ↗</span></a>
-      <div class="seg" id="langSeg"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
+      <a class="hub-link" id="hubLink" href="https://blackpirat888.github.io/">All Apps ↗</a>
+      <div class="seg" id="langSeg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="es" aria-pressed="false">ES</button><button type="button" data-lang="zh" aria-pressed="false">中文</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div>
     </div>
     <div class="logo">L</div>
-    <h1><span lang="en">LotKit · Release Status</span><span lang="ru">LotKit · Статус релиза</span></h1>
-    <p>
-      <span lang="en">Local batch photo cutout, video compression, clean EXIF/GPS &amp; 1-page Deal PDF.<br/>First batch (up to 12 items) free · One-time Pro unlock · No ads or account.</span>
-      <span lang="ru">Локальная пакетная обтравка фото, сжатие видео, очистка EXIF/GPS и 1-стр. PDF сделки.<br/>Первая партия (до 12 файлов) бесплатно · Разовая покупка Pro · Без рекламы и аккаунта.</span>
-    </p>
+    <h1 id="pageH1">LotKit · Release Status</h1>
+    <p id="pageP">Local batch photo cutout, video compression, clean EXIF/GPS &amp; 1-page Deal PDF. First batch (up to 12 items) free · One-time Pro unlock · No ads or account.</p>
 
     <div class="status-card" id="ios-card">
       <div>
         <div class="store-name">iPhone &amp; iPad · App Store</div>
-        <div class="store-sub" id="ios-sub"><span lang="en">v1.0 · Store verification in progress</span><span lang="ru">v1.0 · Проверка в App Store</span></div>
+        <div class="store-sub" id="ios-sub">v1.0 · Apple App Store verification in progress</div>
       </div>
-      <span class="pill" id="ios-pill"><span lang="en">In Review</span><span lang="ru">На проверке</span></span>
+      <span class="pill" id="ios-pill">In Review</span>
     </div>
 
     <div class="status-card" id="android-card">
       <div>
         <div class="store-name">Android · Google Play</div>
-        <div class="store-sub" id="android-sub"><span lang="en">v1.0 · 14-day closed testing phase</span><span lang="ru">v1.0 · Закрытое бета-тестирование (14 дней)</span></div>
+        <div class="store-sub" id="android-sub">v1.0 · 14-day Google Play closed testing phase</div>
       </div>
-      <span class="pill" id="android-pill"><span lang="en">Closed Beta</span><span lang="ru">Закрытая бета</span></span>
+      <span class="pill" id="android-pill">Closed Beta</span>
     </div>
 
-    <a class="btn-back" href="../"><span lang="en">Explore LotKit Features &amp; Specs</span><span lang="ru">Описание и возможности LotKit</span></a>
+    <a class="btn-back" id="backBtn" href="../">Explore LotKit Features &amp; Specs</a>
 
     <div class="links">
-      <a href="../remove-gps-listing-photos/"><span lang="en">GPS/EXIF Seller Checklist</span><span lang="ru">Гид по очистке GPS/EXIF</span></a> ·
-      <a href="../#privacy"><span lang="en">Privacy Policy</span><span lang="ru">Конфиденциальность</span></a> ·
-      <a href="../#terms"><span lang="en">Terms</span><span lang="ru">Условия</span></a> ·
-      <a href="https://blackpirat888.github.io/"><span lang="en">All Apps ↗</span><span lang="ru">Все приложения ↗</span></a>
+      <a id="guideLink" href="../remove-gps-listing-photos/">GPS/EXIF Safety Guide</a> ·
+      <a id="privLink" href="../#privacy">Privacy Policy</a> ·
+      <a id="termsLink" href="../#terms">Terms</a> ·
+      <a id="hubFooterLink" href="https://blackpirat888.github.io/">All Apps ↗</a>
     </div>
   </div>
   <script>
     (function () {
-      // Populate live store IDs/URLs here upon public release to activate direct buttons automatically:
-      var IOS_APP_ID = "";        // e.g. "6850000000"
-      var ANDROID_LIVE = false;   // flip to true once Google Play Production is live
+      var IOS_APP_ID = "";
+      var ANDROID_LIVE = false;
       var ANDROID_PACKAGE = "app.lotkit.lotkit";
+      var STRINGS = {"en": {"html_lang": "en", "prefix": "", "hub": "All Apps ↗", "h1": "LotKit · Release Status", "p": "Local batch photo cutout, video compression, clean EXIF/GPS & 1-page Deal PDF. First batch (up to 12 items) free · One-time Pro unlock · No ads or account.", "ios_sub": "v1.0 · Apple App Store verification in progress", "ios_pill": "In Review", "ios_live_sub": "iPhone & iPad · Available on App Store", "ios_live_pill": "Download ↗", "and_sub": "v1.0 · 14-day Google Play closed testing phase", "and_pill": "Closed Beta", "and_live_sub": "Android · Available on Google Play", "and_live_pill": "Google Play ↗", "back_btn": "Explore LotKit Features & Specs", "guide": "GPS/EXIF Safety Guide", "priv": "Privacy Policy", "terms": "Terms"}, "ru": {"html_lang": "ru", "prefix": "ru/", "hub": "Все приложения ↗", "h1": "LotKit · Статус релиза", "p": "Локальная пакетная обтравка фото, сжатие видео, очистка EXIF/GPS и 1-стр. PDF сделки. Первая партия (до 12 товаров) бесплатно · Разовая покупка Pro · Без рекламы и аккаунта.", "ios_sub": "v1.0 · Модерация в Apple App Store", "ios_pill": "На проверке", "ios_live_sub": "iPhone и iPad · Доступно в App Store", "ios_live_pill": "Скачать ↗", "and_sub": "v1.0 · Закрытое бета-тестирование Google Play (14 дней)", "and_pill": "Закрытая бета", "and_live_sub": "Android · Доступно в Google Play", "and_live_pill": "Google Play ↗", "back_btn": "Описание и возможности LotKit", "guide": "Гид по очистке GPS/EXIF", "priv": "Конфиденциальность", "terms": "Условия"}, "de": {"html_lang": "de", "prefix": "de/", "hub": "Alle Apps ↗", "h1": "LotKit · Release-Status", "p": "Lokales Foto-Freistellen im Stapel, Videokomprimierung, EXIF/GPS-Schutz & 1-Seiten-Deal-PDF. Erster Stapel (bis 12 Artikel) gratis · Einmaliger Pro-Kauf · Ohne Werbung oder Konto.", "ios_sub": "v1.0 · Prüfung im Apple App Store läuft", "ios_pill": "In Prüfung", "ios_live_sub": "iPhone & iPad · Im App Store verfügbar", "ios_live_pill": "Laden ↗", "and_sub": "v1.0 · 14-tägige geschlossene Testphase bei Google Play", "and_pill": "Closed Beta", "and_live_sub": "Android · Bei Google Play verfügbar", "and_live_pill": "Google Play ↗", "back_btn": "LotKit Funktionen & Details ansehen", "guide": "GPS/EXIF-Leitfaden", "priv": "Datenschutz", "terms": "Nutzungsbedingungen"}, "es": {"html_lang": "es", "prefix": "es/", "hub": "Todas las apps ↗", "h1": "LotKit · Estado de lanzamiento", "p": "Recorte de fotos por lotes, compresión de vídeo, limpieza EXIF/GPS y PDF de pedido en 1 página. Primer lote (hasta 12 artículos) gratis · Pago único Pro · Sin anuncios ni cuentas.", "ios_sub": "v1.0 · Verificación en Apple App Store en curso", "ios_pill": "En revisión", "ios_live_sub": "iPhone y iPad · Disponible en App Store", "ios_live_pill": "Descargar ↗", "and_sub": "v1.0 · Fase de prueba cerrada de 14 días en Google Play", "and_pill": "Beta cerrada", "and_live_sub": "Android · Disponible en Google Play", "and_live_pill": "Google Play ↗", "back_btn": "Ver funciones y detalles de LotKit", "guide": "Guía de privacidad GPS/EXIF", "priv": "Privacidad", "terms": "Términos"}, "zh": {"html_lang": "zh-Hans", "prefix": "zh/", "hub": "全部应用 ↗", "h1": "LotKit · 官方发布状态", "p": "本地批量商品抠图、视频压缩、清除 EXIF/GPS 与单页订单 PDF。首批（最多12件）免费 · 一次性买断 Pro · 无广告免注册。", "ios_sub": "v1.0 · Apple App Store 审核进行中", "ios_pill": "审核中", "ios_live_sub": "iPhone 与 iPad · App Store 现已上架", "ios_live_pill": "前往下载 ↗", "and_sub": "v1.0 · Google Play 14天封闭测试进行中", "and_pill": "封闭测试", "and_live_sub": "Android · Google Play 现已上架", "and_live_pill": "Google Play ↗", "back_btn": "查看 LotKit 完整功能与规格", "guide": "GPS/EXIF隐私指南", "priv": "隐私政策", "terms": "使用条款"}, "ja": {"html_lang": "ja", "prefix": "ja/", "hub": "全アプリ一覧 ↗", "h1": "LotKit · リリース状況", "p": "ローカル一括写真切り抜き、動画圧縮、EXIF/GPS削除＆1ページ取引PDF。最初の1バッチ（最大12点）無料・買い切りPro・広告＆アカウント不要。", "ios_sub": "v1.0 · Apple App Store 審査進行中", "ios_pill": "審査中", "ios_live_sub": "iPhone & iPad · App Store で配信中", "ios_live_pill": "入手 ↗", "and_sub": "v1.0 · Google Play 14日間クローズドテスト中", "and_pill": "クローズドβ", "and_live_sub": "Android · Google Play で配信中", "and_live_pill": "Google Play ↗", "back_btn": "LotKit の機能と仕様を見る", "guide": "GPS/EXIF削除ガイド", "priv": "プライバシー", "terms": "利用規約"}, "ko": {"html_lang": "ko", "prefix": "ko/", "hub": "모든 앱 보기 ↗", "h1": "LotKit · 출시 현황", "p": "로컬 일괄 사진 배경제거, 동영상 압축, EXIF/GPS 삭제 및 1페이지 거래 PDF. 첫 배치(최대 12개) 무료 · 1회 Pro 영구 구매 · 광고·계정 없음.", "ios_sub": "v1.0 · Apple App Store 심사 진행 중", "ios_pill": "심사 중", "ios_live_sub": "iPhone & iPad · App Store 출시 완료", "ios_live_pill": "다운로드 ↗", "and_sub": "v1.0 · Google Play 14일 비공개 베타 테스트 진행 중", "and_pill": "비공개 베타", "and_live_sub": "Android · Google Play 출시 완료", "and_live_pill": "Google Play ↗", "back_btn": "LotKit 기능 및 상세 사양 보기", "guide": "GPS/EXIF 보안 가이드", "priv": "개인정보처리방침", "terms": "이용약관"}};
 
-      var D = document.documentElement;
       var q = new URLSearchParams(location.search);
       var ct = q.get("ct") || q.get("utm_campaign") || "";
+      var iosLive = /^\d{6,}$/.test(IOS_APP_ID);
 
-      if (/^\d{6,}$/.test(IOS_APP_ID)) {
+      if (iosLive) {
         var iosCard = document.getElementById("ios-card");
         var link = document.createElement("a");
         link.className = "status-card";
+        link.id = "ios-card";
         link.href = "https://apps.apple.com/app/id" + IOS_APP_ID + (ct ? "?ct=" + encodeURIComponent(ct.slice(0, 40)) + "&mt=8" : "");
         link.target = "_blank";
         link.rel = "noopener";
         link.innerHTML = iosCard.innerHTML;
         iosCard.replaceWith(link);
-        document.getElementById("ios-sub").innerHTML = '<span lang="en">iPhone &amp; iPad · Available now</span><span lang="ru">iPhone и iPad · Доступно в App Store</span>';
-        var ip = document.getElementById("ios-pill");
-        ip.className = "pill live";
-        ip.innerHTML = '<span lang="en">Download ↗</span><span lang="ru">Скачать ↗</span>';
+        document.getElementById("ios-pill").className = "pill live";
       }
 
       if (ANDROID_LIVE) {
         var andCard = document.getElementById("android-card");
         var aLink = document.createElement("a");
         aLink.className = "status-card";
+        aLink.id = "android-card";
         aLink.href = "https://play.google.com/store/apps/details?id=" + ANDROID_PACKAGE + (ct ? "&referrer=" + encodeURIComponent("utm_campaign=" + ct) : "");
         aLink.target = "_blank";
         aLink.rel = "noopener";
         aLink.innerHTML = andCard.innerHTML;
         andCard.replaceWith(aLink);
-        document.getElementById("android-sub").innerHTML = '<span lang="en">Android · Available on Google Play</span><span lang="ru">Android · Доступно в Google Play</span>';
-        var ap = document.getElementById("android-pill");
-        ap.className = "pill live";
-        ap.innerHTML = '<span lang="en">Google Play ↗</span><span lang="ru">Google Play ↗</span>';
+        document.getElementById("android-pill").className = "pill live";
       }
 
-      function syncLang() {
-        document.querySelectorAll("#langSeg button").forEach(function (b) {
-          b.setAttribute("aria-pressed", b.getAttribute("data-lang") === D.lang ? "true" : "false");
-        });
+      function detectLang() {
+        var ql = (q.get("lang") || "").toLowerCase();
+        if (ql === "zh-hans" || ql === "zh-cn") ql = "zh";
+        if (STRINGS[ql]) return ql;
+        try {
+          var saved = localStorage.getItem("lotkit_lang");
+          if (saved && STRINGS[saved]) return saved;
+        } catch (e) {}
+        var nav = (navigator.language || "en").toLowerCase();
+        var base = nav.split("-")[0];
+        return STRINGS[base] ? base : "en";
       }
+
+      function applyLang(code) {
+        var t = STRINGS[code] || STRINGS.en;
+        document.documentElement.lang = t.html_lang;
+        document.getElementById("hubLink").textContent = t.hub;
+        document.getElementById("hubFooterLink").textContent = t.hub;
+        document.getElementById("pageH1").textContent = t.h1;
+        document.getElementById("pageP").textContent = t.p;
+        document.getElementById("ios-sub").textContent = iosLive ? t.ios_live_sub : t.ios_sub;
+        document.getElementById("ios-pill").textContent = iosLive ? t.ios_live_pill : t.ios_pill;
+        document.getElementById("android-sub").textContent = ANDROID_LIVE ? t.and_live_sub : t.and_sub;
+        document.getElementById("android-pill").textContent = ANDROID_LIVE ? t.and_live_pill : t.and_pill;
+        var baseHref = "../" + t.prefix;
+        document.getElementById("backBtn").textContent = t.back_btn;
+        document.getElementById("backBtn").href = baseHref;
+        document.getElementById("guideLink").textContent = t.guide;
+        document.getElementById("guideLink").href = baseHref + "remove-gps-listing-photos/";
+        document.getElementById("privLink").textContent = t.priv;
+        document.getElementById("privLink").href = baseHref + "#privacy";
+        document.getElementById("termsLink").textContent = t.terms;
+        document.getElementById("termsLink").href = baseHref + "#terms";
+        document.querySelectorAll("#langSeg button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-lang") === code ? "true" : "false");
+        });
+        try { localStorage.setItem("lotkit_lang", code); } catch (e) {}
+      }
+
       document.getElementById("langSeg").addEventListener("click", function (e) {
         var b = e.target.closest("[data-lang]");
-        if (!b) return;
-        D.lang = b.getAttribute("data-lang");
-        try { localStorage.setItem("lotkit-lang", D.lang); } catch (err) {}
-        syncLang();
+        if (b) applyLang(b.getAttribute("data-lang"));
       });
-      syncLang();
+
+      applyLang(detectLang());
     })();
   </script>
 </body>
